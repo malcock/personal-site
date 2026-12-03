@@ -2,7 +2,7 @@
 
 Personal site. Nuxt 4 + Storyblok, generated to flat HTML and served from Cloudflare Pages.
 
-- **Home** (`/`) is one long page: hero, selected work (case studies with the reasoning expanding in place), an index of other work, how I work, the record (CV as work history), latest writing and lab, contact.
+- **Home** (`/`) is one long page: hero, work in two groups ("Modernising established businesses" and "From 0 to 1", each a `case_list` of question-led case studies plus shorter one-line entries), how I work, the record (CV as work history), contact. Case numbers run on across groups.
 - **Writing** (`/writing`) and **Lab** (`/lab`) are the only other sections. Case studies also get permalinks at `/work/[slug]`.
 - Design direction: pared-back Constructivism. One paper, one ink, one red; type as image; geometry instead of photography. See `docs/workshop.html` for the IA, content plan and the directions considered.
 

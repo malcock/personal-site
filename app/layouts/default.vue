@@ -3,9 +3,8 @@ const route = useRoute();
 const onHome = computed(() => route.path === '/');
 const nav = [
 	{ label: 'Work', href: '/#work' },
+	{ label: 'How I work', href: '/#approach' },
 	{ label: 'Record', href: '/#record' },
-	{ label: 'Writing', href: '/writing' },
-	{ label: 'Lab', href: '/lab' },
 	{ label: 'Contact', href: '/#contact' },
 ];
 const year = new Date().getFullYear();

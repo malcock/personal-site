@@ -32,8 +32,10 @@ const proof = computed(() => (props.blok.proof && typeof props.blok.proof === 'o
 	font-stretch: 50%;
 }
 .move__title {
-	font-size: var(--step-2);
-	font-stretch: 60%;
+	font-size: var(--step-1);
+	font-stretch: 78%;
+	text-transform: none;
+	line-height: 1.1;
 }
 .move__text {
 	font-size: 0.98rem;

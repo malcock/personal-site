@@ -8,7 +8,13 @@ const props = defineProps({
 const c = computed(() => props.story.content ?? {});
 const discipline = useDisciplines();
 const number = computed(() => String(props.index + 1).padStart(2, '0'));
-const meta = computed(() => [c.value.client, c.value.role, c.value.period].filter(Boolean));
+/** On the home page the question leads and the client moves into the meta line. */
+const leadsWithQuestion = computed(() => !props.standalone && !!c.value.question);
+const meta = computed(() =>
+	[leadsWithQuestion.value ? c.value.title || props.story.name : c.value.client, c.value.role, c.value.period].filter(
+		Boolean,
+	),
+);
 const hasBody = computed(() => (c.value.body?.length ?? 0) > 0);
 </script>
 
@@ -22,8 +28,13 @@ const hasBody = computed(() => (c.value.body?.length ?? 0) > 0);
 		<span class="case__accent" aria-hidden="true"></span>
 		<div class="case__num display" aria-hidden="true">{{ standalone ? '' : number }}</div>
 		<header class="case__head">
-			<component :is="standalone ? 'h1' : 'h3'" class="case__title display">{{ c.title || story.name }}</component>
-			<p v-if="meta.length" class="label">{{ meta.join(' · ') }}</p>
+			<h3 v-if="leadsWithQuestion" class="case__question">
+				<NuxtLink v-if="hasBody" :to="storyPath(story)">{{ c.question }}</NuxtLink>
+				<template v-else>{{ c.question }}</template>
+			</h3>
+			<component v-else :is="standalone ? 'h1' : 'h3'" class="case__title display">{{ c.title || story.name }}</component>
+			<p v-if="meta.length" class="label" :class="{ 'case__client': leadsWithQuestion }">{{ meta.join(' · ') }}</p>
+			<p v-if="standalone && c.question" class="case__question case__question--lede">{{ c.question }}</p>
 		</header>
 
 		<dl class="case__reframe">
@@ -119,8 +130,10 @@ const hasBody = computed(() => (c.value.body?.length ?? 0) > 0);
 	grid-column: 1 / span 1;
 	font-size: clamp(2.4rem, 5vw, 4rem);
 	line-height: 0.8;
-	color: var(--red);
 	font-stretch: 50%;
+	/* Outlined so case numbers read differently from the solid section numbers beside them. */
+	color: transparent;
+	-webkit-text-stroke: 1.5px var(--red);
 }
 .case__head {
 	grid-column: 2 / span 9;
@@ -131,6 +144,33 @@ const hasBody = computed(() => (c.value.body?.length ?? 0) > 0);
 .case__title {
 	font-size: var(--step-3);
 	line-height: 0.9;
+}
+.case__question {
+	font-family: var(--display);
+	font-size: var(--step-2);
+	font-weight: 800;
+	font-stretch: 78%;
+	line-height: 1.08;
+	max-width: 30ch;
+}
+.case__question a {
+	text-decoration: none;
+}
+.case__question a:hover {
+	text-decoration: underline;
+	text-decoration-color: var(--red);
+	text-decoration-thickness: 3px;
+	text-underline-offset: 0.12em;
+}
+.case__client {
+	color: var(--ink);
+}
+.case__question--lede {
+	font-size: var(--step-1);
+	font-weight: 700;
+	color: var(--ink-2);
+	margin-top: 4px;
+	max-width: 48ch;
 }
 .case__reframe {
 	grid-column: 2 / span 6;

@@ -2,6 +2,16 @@
 const props = defineProps({ blok: Object, story: Object });
 const isHome = computed(() => props.story?.full_slug === 'home');
 const opensWithHero = computed(() => props.blok?.body?.[0]?.component === 'hero_statement');
+
+/** Case numbers run on across every case list on the page, so a second group starts at 06, not 01. */
+const caseOffsets = computed(() => {
+	let count = 0;
+	return (props.blok?.body ?? []).map((b) => {
+		const start = count;
+		if (b.component === 'case_list') count += (b.cases ?? []).filter((c) => c && typeof c === 'object').length;
+		return start;
+	});
+});
 </script>
 
 <template>
@@ -11,7 +21,12 @@ const opensWithHero = computed(() => props.blok?.body?.[0]?.component === 'hero_
 			<h1 class="display">{{ story?.name }}</h1>
 			<p v-if="blok.seo_description" class="page-title__lede">{{ blok.seo_description }}</p>
 		</header>
-		<StoryblokComponent v-for="b in blok.body" :key="b._uid" :blok="b" />
+		<StoryblokComponent
+			v-for="(b, i) in blok.body"
+			:key="b._uid"
+			:blok="b"
+			v-bind="b.component === 'case_list' ? { offset: caseOffsets[i] } : {}"
+		/>
 	</main>
 </template>
 

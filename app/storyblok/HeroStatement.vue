@@ -32,11 +32,11 @@ const angle = computed(() => Number(props.blok.slab_angle ?? -8) || 0);
 .hero__statement {
 	font-size: var(--step-4);
 	font-weight: 900;
-	font-stretch: 52%;
+	font-stretch: 62%;
 	text-transform: uppercase;
-	line-height: 0.86;
-	max-width: 13ch;
-	letter-spacing: -0.005em;
+	line-height: 0.9;
+	max-width: 15ch;
+	letter-spacing: 0.01em;
 }
 .hero__slab {
 	position: absolute;

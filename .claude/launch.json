@@ -4,8 +4,27 @@
     {
       "name": "static-output",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["--yes", "serve@14.2.4", ".output/public", "-l", "4173"],
+      "runtimeArgs": [
+        "--yes",
+        "serve@14.2.4",
+        ".output/public",
+        "-l",
+        "4173"
+      ],
       "port": 4173
+    },
+    {
+      "name": "draft-spa",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--yes",
+        "serve@14.2.4",
+        ".output/public",
+        "-s",
+        "-l",
+        "4174"
+      ],
+      "port": 4174
     }
   ]
 }

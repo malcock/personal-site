@@ -112,9 +112,9 @@ a:hover {
 .display {
   font-family: var(--display);
   font-weight: 880;
-  font-stretch: 55%;
+  font-stretch: 62%;
   text-transform: uppercase;
-  letter-spacing: 0;
+  letter-spacing: 0.01em;
 }
 .mono {
   font-family: var(--mono);
@@ -142,9 +142,9 @@ a:hover {
 }
 .prose h2,
 .prose h3 {
-  font-weight: 820;
-  font-stretch: 62%;
-  text-transform: uppercase;
+  font-weight: 780;
+  font-stretch: 80%;
+  line-height: 1.1;
   margin-top: 0.8em;
 }
 .prose h2 {
@@ -230,8 +230,9 @@ main.home .sec-head::before {
 .sec-head h2 {
   font-size: var(--step-3);
   font-weight: 880;
-  font-stretch: 58%;
+  font-stretch: 64%;
   text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 .sec-head .label {
   grid-column: 2;
