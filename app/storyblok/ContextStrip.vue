@@ -11,9 +11,10 @@ defineProps({ blok: Object });
 <style scoped>
 .strip {
 	margin: 0;
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-	border-top: 1px solid currentColor;
-	border-bottom: 1px solid currentColor;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 56px;
+	border-block: 1px solid var(--rule);
+	padding-block: 18px;
 }
 </style>

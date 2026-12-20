@@ -24,7 +24,6 @@ const style = computed(() => ({
 <style scoped>
 .shape {
 	pointer-events: none;
-	transform: rotate(var(--angle));
 }
 .shape--bar {
 	width: var(--len);

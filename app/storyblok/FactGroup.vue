@@ -13,13 +13,13 @@ defineProps({ blok: Object });
 
 <style scoped>
 .facts {
-	border-top: 3px solid var(--ink);
+	border-top: 1px solid var(--rule);
 	padding-top: 10px;
 	display: grid;
 	gap: 10px;
 }
 .facts h3 {
-	font-family: var(--mono);
+	font-family: var(--sans);
 	line-height: 1.3;
 }
 .facts ul {

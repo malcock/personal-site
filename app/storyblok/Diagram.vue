@@ -65,7 +65,7 @@ const after = computed(() => nodes.value.filter((n) => n.side === 'after'));
 	gap: 14px;
 }
 .dia__heading {
-	font-family: var(--mono);
+	font-family: var(--sans);
 	line-height: 1.3;
 }
 .dia ol,
@@ -81,9 +81,7 @@ const after = computed(() => nodes.value.filter((n) => n.side === 'after'));
 }
 .node__label {
 	font-family: var(--display);
-	font-weight: 800;
-	font-stretch: 65%;
-	text-transform: uppercase;
+	font-weight: 600;
 	font-size: 1.15rem;
 	line-height: 1.05;
 }
@@ -102,7 +100,7 @@ const after = computed(() => nodes.value.filter((n) => n.side === 'after'));
 .dia__steps .node {
 	position: relative;
 	padding: 14px 16px 16px;
-	border-left: 3px solid var(--ink);
+	border-left: 1px solid var(--rule);
 }
 .dia__steps .node:nth-child(2n) {
 	margin-top: 20px;
@@ -110,7 +108,6 @@ const after = computed(() => nodes.value.filter((n) => n.side === 'after'));
 .dia__steps .node__i {
 	font-size: 2.2rem;
 	line-height: 0.8;
-	font-stretch: 50%;
 	color: var(--ink-2);
 }
 .dia__steps .node--em {
@@ -142,7 +139,7 @@ const after = computed(() => nodes.value.filter((n) => n.side === 'after'));
 	gap: 12px;
 }
 .dia__side--after {
-	border: 3px solid var(--ink);
+	border: 1px solid var(--rule);
 }
 .dia__side .node--em .node__label {
 	color: var(--red);

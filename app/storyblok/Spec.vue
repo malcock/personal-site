@@ -11,13 +11,13 @@ defineProps({ blok: Object });
 
 <style scoped>
 .spec {
-	padding: 12px 16px 14px 0;
+	max-width: 22rem;
 	display: grid;
 	gap: 4px;
 	align-content: start;
 }
 dd {
 	margin: 0;
-	font-weight: 500;
+	font-weight: 600;
 }
 </style>

@@ -1,301 +1,281 @@
 <script setup>
 const props = defineProps({
 	story: { type: Object, required: true },
-	index: { type: Number, default: 0 },
 	/** Standalone permalink page: reasoning shown open, title as h1. */
 	standalone: Boolean,
 });
 const c = computed(() => props.story.content ?? {});
 const discipline = useDisciplines();
-const number = computed(() => String(props.index + 1).padStart(2, '0'));
-/** On the home page the question leads and the client moves into the meta line. */
-const leadsWithQuestion = computed(() => !props.standalone && !!c.value.question);
-const meta = computed(() =>
-	[leadsWithQuestion.value ? c.value.title || props.story.name : c.value.client, c.value.role, c.value.period].filter(
-		Boolean,
-	),
-);
+const name = computed(() => c.value.title || c.value.client || props.story.name);
 const hasBody = computed(() => (c.value.body?.length ?? 0) > 0);
+/** A leading context strip (client, role, what was built) sits under the title as the case's spec line. */
+const leadCount = computed(() => (c.value.body?.[0]?.component === 'context_strip' ? 1 : 0));
+const lead = computed(() => (c.value.body ?? []).slice(0, leadCount.value));
+const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 </script>
 
 <template>
-	<article
-		v-editable="c"
-		class="case"
-		:class="[`case--${c.accent || 'bar'}`, { 'case--standalone': standalone }]"
-		:id="standalone ? undefined : caseAnchor(story)"
-	>
-		<span class="case__accent" aria-hidden="true"></span>
-		<div class="case__num display" aria-hidden="true">{{ standalone ? '' : number }}</div>
-		<header class="case__head">
-			<h3 v-if="leadsWithQuestion" class="case__question">
+	<!-- Permalink page -->
+	<article v-if="standalone" v-editable="c" class="cs">
+		<header class="cs__head">
+			<p v-if="c.question"><b>{{ name }}</b></p>
+			<h1>{{ c.question || name }}</h1>
+		</header>
+		<div v-if="lead.length" class="cs__strip">
+			<StoryblokComponent v-for="b in lead" :key="b._uid" :blok="b" />
+		</div>
+		<div class="cs__section row">
+			<h2>The short version</h2>
+			<div class="cs__text">
+				<p v-if="c.summary">{{ c.summary }}</p>
+				<dl class="reframe">
+					<div v-if="c.asked">
+						<dt>Asked for</dt>
+						<dd>{{ c.asked }}</dd>
+					</div>
+					<div v-if="c.actually">
+						<dt>The real problem</dt>
+						<dd>{{ c.actually }}</dd>
+					</div>
+				</dl>
+				<p v-if="c.outcome_figure" class="outcome">
+					<b class="outcome__fig">{{ c.outcome_figure }}</b>
+				<span v-if="c.outcome_label" class="outcome__label">{{ c.outcome_label }}</span>
+				</p>
+			</div>
+		</div>
+		<div v-if="rest.length" class="cs__body">
+			<StoryblokComponent v-for="b in rest" :key="b._uid" :blok="b" />
+		</div>
+	</article>
+
+	<!-- Home page entry -->
+	<article v-else v-editable="c" class="case row" :id="caseAnchor(story)">
+		<div class="case__meta">
+			<!-- Without a question, the client name is the heading and the right column opens on the outcome. -->
+			<p v-if="c.question"><b>{{ name }}</b></p>
+			<h3 v-else class="case__name">
+				<NuxtLink v-if="hasBody" :to="storyPath(story)">{{ name }}</NuxtLink>
+				<template v-else>{{ name }}</template>
+			</h3>
+			<p v-if="c.role">{{ c.role }}</p>
+			<p v-if="c.period">{{ c.period }}</p>
+		</div>
+		<p v-if="c.outcome_figure" class="case__outcome">
+			<b class="case__fig">{{ c.outcome_figure }}</b>
+			<span v-if="c.outcome_label" class="case__olabel">{{ c.outcome_label }}</span>
+		</p>
+		<div class="case__body">
+			<h3 v-if="c.question" class="case__question">
 				<NuxtLink v-if="hasBody" :to="storyPath(story)">{{ c.question }}</NuxtLink>
 				<template v-else>{{ c.question }}</template>
 			</h3>
-			<component v-else :is="standalone ? 'h1' : 'h3'" class="case__title display">{{ c.title || story.name }}</component>
-			<p v-if="meta.length" class="label" :class="{ 'case__client': leadsWithQuestion }">{{ meta.join(' · ') }}</p>
-			<p v-if="standalone && c.question" class="case__question case__question--lede">{{ c.question }}</p>
-		</header>
-
-		<dl class="case__reframe">
-			<div>
-				<dt class="label">Asked for</dt>
-				<dd class="case__asked">{{ c.asked }}</dd>
-			</div>
-			<div>
-				<dt class="label">Actually</dt>
-				<dd class="case__actually">{{ c.actually }}</dd>
-			</div>
-		</dl>
-
-		<div class="case__outcome">
-			<p v-if="c.outcome_figure" class="case__figure display">{{ c.outcome_figure }}</p>
-			<p v-if="c.outcome_label" class="case__olabel">{{ c.outcome_label }}</p>
-		</div>
-
-		<div class="case__summary">
 			<p v-if="c.summary">{{ c.summary }}</p>
+			<dl v-if="c.asked || c.actually" class="reframe">
+				<div v-if="c.asked">
+					<dt>Asked for</dt>
+					<dd>{{ c.asked }}</dd>
+				</div>
+				<div v-if="c.actually">
+					<dt>The real problem</dt>
+					<dd>{{ c.actually }}</dd>
+				</div>
+			</dl>
 			<ul v-if="c.disciplines?.length" class="chips" aria-label="Disciplines">
 				<li v-for="d in c.disciplines" :key="d" class="chip">{{ discipline(d) }}</li>
 			</ul>
+			<p v-if="hasBody"><NuxtLink :to="storyPath(story)">Read the {{ name }} case</NuxtLink></p>
 		</div>
-
-		<div v-if="hasBody && standalone" class="case__body">
-			<StoryblokComponent v-for="b in c.body" :key="b._uid" :blok="b" />
-		</div>
-		<details v-else-if="hasBody" class="case__more">
-			<summary>
-				<span class="case__toggle" aria-hidden="true"></span>
-				<span>The reasoning</span>
-			</summary>
-			<div class="case__body">
-				<StoryblokComponent v-for="b in c.body" :key="b._uid" :blok="b" />
-				<p class="case__perma">
-					<NuxtLink :to="storyPath(story)" class="chip">Permalink for this case</NuxtLink>
-				</p>
-			</div>
-		</details>
 	</article>
 </template>
 
 <style scoped>
+/* ---------- home entry ---------- */
+/* Meta | body, with the outcome under the meta; from 1100px the outcome gets a column of its own. */
 .case {
-	position: relative;
-	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	gap: 20px 24px;
-	padding-block: clamp(28px, 4vw, 48px);
-	border-bottom: 1px solid var(--ink);
-	isolation: isolate;
+	padding-block: 34px 40px;
+	scroll-margin-top: 12px;
+	/* Body spans both rows; the second row absorbs its height so the outcome sits right under the meta. */
+	grid-template-rows: auto 1fr;
 }
-.case__accent {
-	position: absolute;
-	z-index: -1;
-	pointer-events: none;
-	opacity: 0.9;
-}
-.case--bar .case__accent {
-	right: -4%;
-	top: 34px;
-	width: 26%;
-	height: 14px;
-	background: var(--red);
-	transform: rotate(-16deg);
-}
-.case--disc .case__accent {
-	right: 3%;
-	top: 26px;
-	width: clamp(40px, 6vw, 72px);
-	aspect-ratio: 1;
-	border-radius: 50%;
-	background: var(--red);
-}
-.case--wedge .case__accent {
-	right: 2%;
-	top: 20px;
-	width: clamp(60px, 9vw, 110px);
-	aspect-ratio: 1;
-	background: var(--red);
-	clip-path: polygon(0 0, 100% 0, 100% 100%);
-}
-.case--square .case__accent {
-	right: 4%;
-	top: 28px;
-	width: clamp(34px, 5vw, 56px);
-	aspect-ratio: 1;
-	background: var(--ink);
-	transform: rotate(12deg);
-}
-.case__num {
-	grid-column: 1 / span 1;
-	font-size: clamp(2.4rem, 5vw, 4rem);
-	line-height: 0.8;
-	font-stretch: 50%;
-	/* Outlined so case numbers read differently from the solid section numbers beside them. */
-	color: transparent;
-	-webkit-text-stroke: 1.5px var(--red);
-}
-.case__head {
-	grid-column: 2 / span 9;
-	display: grid;
-	gap: 8px;
-	align-content: start;
-}
-.case__title {
-	font-size: var(--step-3);
-	line-height: 0.9;
-}
-.case__question {
-	font-family: var(--display);
-	font-size: var(--step-2);
-	font-weight: 800;
-	font-stretch: 78%;
-	line-height: 1.08;
-	max-width: 30ch;
-}
-.case__question a {
-	text-decoration: none;
-}
-.case__question a:hover {
-	text-decoration: underline;
-	text-decoration-color: var(--red);
-	text-decoration-thickness: 3px;
-	text-underline-offset: 0.12em;
-}
-.case__client {
-	color: var(--ink);
-}
-.case__question--lede {
-	font-size: var(--step-1);
-	font-weight: 700;
-	color: var(--ink-2);
-	margin-top: 4px;
-	max-width: 48ch;
-}
-.case__reframe {
-	grid-column: 2 / span 6;
-	margin: 0;
-	display: grid;
-	gap: 14px;
-}
-.case__reframe dd {
-	margin: 4px 0 0;
-}
-.case__asked {
-	font-size: var(--step-1);
-	color: var(--ink-2);
-	text-decoration: line-through;
-	text-decoration-color: var(--red);
-	text-decoration-thickness: 3px;
-}
-.case__actually {
-	font-size: var(--step-1);
-	line-height: 1.4;
-	font-weight: 500;
-	max-width: 46ch;
+.case__meta {
+	grid-column: 1;
+	grid-row: 1;
 }
 .case__outcome {
-	grid-column: 9 / span 4;
+	grid-column: 1;
+	grid-row: 2;
 	align-self: start;
-	border-top: 3px solid var(--ink);
-	padding-top: 10px;
 	display: grid;
 	gap: 6px;
+	margin-top: 20px;
 }
-.case__figure {
-	font-size: clamp(2.6rem, 6vw, 4.4rem);
-	line-height: 0.85;
-	color: var(--red);
-	font-stretch: 52%;
+.case__body {
+	grid-column: 2;
+	grid-row: 1 / span 2;
+}
+.case__fig {
+	font-size: clamp(2.4rem, 4.4vw, 4.25rem);
+	line-height: 0.95;
+	letter-spacing: -0.045em;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 }
 .case__olabel {
-	font-size: var(--step--1);
-	max-width: 30ch;
+	color: var(--ink-2);
+	font-size: 0.95rem;
+	line-height: 1.45;
 }
-.case__summary {
-	grid-column: 2 / span 8;
-	display: grid;
-	gap: 14px;
-	max-width: var(--measure);
+@media (min-width: 1100px) {
+	.case {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+		grid-template-rows: auto;
+	}
+	.case__outcome {
+		grid-column: 3;
+		grid-row: 1;
+		margin-top: 0;
+	}
+	.case__body {
+		grid-row: 1;
+	}
 }
-.case__more {
-	grid-column: 2 / -1;
+@media (max-width: 820px) {
+	.case {
+		grid-template-rows: none;
+	}
+	.case__meta,
+	.case__outcome,
+	.case__body {
+		grid-column: 1;
+		grid-row: auto;
+	}
+	.case__outcome {
+		margin-block: 12px 8px;
+		justify-items: end;
+		text-align: right;
+	}
+	.case__olabel {
+		max-width: 22em;
+	}
 }
-.case__more > summary {
-	list-style: none;
-	cursor: pointer;
-	display: inline-flex;
-	align-items: center;
-	gap: 12px;
-	font: 500 0.8rem/1 var(--mono);
-	text-transform: uppercase;
-	letter-spacing: 0.12em;
-	padding: 12px 16px 12px 0;
-	border-bottom: 3px solid var(--ink);
-}
-.case__more > summary::-webkit-details-marker {
-	display: none;
-}
-.case__more > summary:hover {
-	color: var(--red-ink);
-}
-.case__toggle {
-	position: relative;
-	width: 18px;
-	height: 18px;
-	background: var(--red);
-	transition: transform 0.25s ease;
-}
-.case__toggle::after {
-	content: '';
-	position: absolute;
-	inset: 7px 3px;
-	background: var(--paper);
-}
-.case__toggle::before {
-	content: '';
-	position: absolute;
-	inset: 3px 7px;
-	background: var(--paper);
-	transition: transform 0.25s ease;
-}
-.case__more[open] .case__toggle {
-	transform: rotate(-45deg);
-}
-.case__more[open] .case__toggle::before {
-	transform: scaleY(0);
+.case__meta p + p {
+	color: var(--ink-2);
+	font-size: 0.95rem;
+	line-height: 1.45;
 }
 .case__body {
 	display: grid;
-	gap: clamp(28px, 4vw, 44px);
-	padding-top: clamp(24px, 3vw, 36px);
+	gap: 12px;
+	max-width: var(--measure);
+	justify-items: start;
 }
-.case--standalone .case__body {
-	grid-column: 2 / -1;
+.case__question {
+	font-size: var(--step-2);
+	margin-top: -2px;
 }
-.case--standalone {
-	border-bottom: 0;
+.case__name {
+	font-size: var(--step-2);
+	letter-spacing: -0.018em;
+	margin-bottom: 4px;
 }
-.case--standalone .case__head {
-	grid-column: 1 / span 10;
+.case__name a,
+.case__question a {
+	text-decoration: none;
 }
-.case--standalone .case__title {
+.case__name a:hover,
+.case__question a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+}
+.outcome {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 8px 24px;
+	align-items: end;
+	width: 100%;
+	border-top: 4px solid var(--ink);
+	padding-top: 14px;
+	margin-block: 4px 8px;
+}
+.outcome__fig {
+	font-size: clamp(2.8rem, 6vw, 4.75rem);
+	line-height: 0.9;
+	letter-spacing: -0.045em;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.outcome__label {
+	color: var(--ink-2);
+	font-size: 0.95rem;
+	line-height: 1.45;
+	max-width: 24em;
+	padding-bottom: 4px;
+}
+@media (max-width: 560px) {
+	.outcome {
+		grid-template-columns: 1fr;
+	}
+}
+.reframe {
+	margin: 4px 0;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px 24px;
+	width: 100%;
+}
+.reframe dt {
+	color: var(--ink-2);
+	font-size: var(--step--1);
+	border-top: 1px solid var(--rule);
+	padding-top: 8px;
+}
+.reframe dd {
+	margin: 4px 0 0;
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+@media (max-width: 560px) {
+	.reframe {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ---------- permalink page ---------- */
+.cs__head {
+	display: grid;
+	gap: 8px;
+	margin-bottom: 36px;
+}
+.cs__head h1 {
 	font-size: var(--step-4);
+	max-width: 20em;
 }
-.case__perma {
-	margin-top: 8px;
+.cs__strip {
+	margin-bottom: 56px;
+}
+.cs__section {
+	border-top: 0;
+	padding-bottom: 52px;
+}
+.cs__section h2 {
+	font-size: 1.25rem;
+}
+.cs__text {
+	display: grid;
+	gap: 14px;
+	max-width: var(--measure);
+	font-size: 1.125rem;
+}
+.cs__body {
+	display: grid;
+	gap: clamp(36px, 5vw, 52px);
+	/* Body blocks sit in the content column of the 1fr / 3fr grid. */
+	padding-left: calc(25% + var(--col-gap) * 0.75);
 }
 @media (max-width: 820px) {
-	.case__num {
-		grid-column: 1 / -1;
-	}
-	.case__head,
-	.case__reframe,
-	.case__outcome,
-	.case__summary,
-	.case__more,
-	.case--standalone .case__body {
-		grid-column: 1 / -1;
+	.cs__body {
+		padding-left: 0;
 	}
 }
 </style>

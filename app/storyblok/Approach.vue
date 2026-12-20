@@ -18,9 +18,18 @@ defineProps({ blok: Object });
 	margin: 0;
 	padding: 0;
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-	gap: 0;
-	border-top: 3px solid var(--ink);
-	border-left: 1px solid var(--ink);
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0 20px;
+}
+@media (max-width: 960px) {
+	.moves {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 28px 20px;
+	}
+}
+@media (max-width: 560px) {
+	.moves {
+		grid-template-columns: 1fr;
+	}
 }
 </style>

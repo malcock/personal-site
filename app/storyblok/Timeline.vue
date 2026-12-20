@@ -1,138 +1,185 @@
 <script setup>
 const props = defineProps({ blok: Object });
-const roles = computed(() => (props.blok.roles ?? []).filter((r) => r && typeof r === 'object'));
 const kindLabel = { employed: '', freelance: 'Freelance', fractional: 'Fractional', founder: 'Founder', education: 'Education' };
+const FREELANCE_KINDS = ['freelance', 'fractional'];
+
+const capitalise = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const when = (start, end) => (end === start ? start : `${start}${end ? '–' + end : ' to now'}`);
+
+/** Plain text of each top-level paragraph or list item in a rich text doc. */
+function blocksOf(doc) {
+	const text = (n) => (n?.type === 'text' ? n.text : (n?.content ?? []).map(text).join(''));
+	const out = [];
+	for (const n of doc?.content ?? []) {
+		if (n.type === 'bullet_list' || n.type === 'ordered_list') out.push(...n.content.map(text));
+		else out.push(text(n));
+	}
+	return out.map((t) => t.trim()).filter(Boolean);
+}
+
+/**
+ * Freelance periods read as groups. Consecutive freelance or fractional roles share one group;
+ * a single "Freelance…" role becomes a group whose jobs are its highlights ("Client: what I did").
+ */
+const entries = computed(() => {
+	const roles = (props.blok.roles ?? []).filter((r) => r && typeof r === 'object');
+	const out = [];
+	for (const r of roles) {
+		const c = r.content;
+		const prev = out.at(-1);
+		if (FREELANCE_KINDS.includes(c.kind)) {
+			if (prev?.type === 'group' && prev.fromRoles) prev.roles.push(r);
+			else out.push({ type: 'group', fromRoles: true, key: r.uuid, title: 'Freelance and fractional', roles: [r] });
+		} else if (/^freelance/i.test(c.org ?? '')) {
+			const jobs = blocksOf(c.highlights).map((t) => {
+				const i = t.indexOf(': ');
+				return i > 0 && i < 60 ? { name: t.slice(0, i), text: capitalise(t.slice(i + 2)) } : { name: '', text: t };
+			});
+			out.push({ type: 'group', key: r.uuid, title: c.org, source: r, jobs, start: c.start, end: c.end });
+		} else {
+			out.push({ type: 'role', key: r.uuid, role: r });
+		}
+	}
+	for (const g of out) {
+		if (g.type !== 'group' || !g.fromRoles) continue;
+		const cs = g.roles.map((r) => r.content);
+		g.start = String(Math.min(...cs.map((c) => Number(c.start) || Infinity)));
+		g.end = cs.some((c) => !c.end) ? '' : String(Math.max(...cs.map((c) => Number(c.end) || 0)));
+	}
+	return out;
+});
 </script>
 
 <template>
 	<section v-editable="blok" class="sec wrap" :id="blok.anchor || undefined">
 		<SectionHead :label="blok.label" :heading="blok.heading" />
 		<p v-if="blok.intro" class="sec-intro">{{ blok.intro }}</p>
-		<div class="record">
-			<ol class="roles" :class="{ construct: blok.show_grid }">
-				<li v-for="r in roles" :key="r.uuid" class="role" v-editable="r.content">
-					<p class="role__when display">
-						<span>{{ r.content.start }}</span
-						><span class="role__dash" aria-hidden="true"></span
-						><span>{{ r.content.end || 'Now' }}</span>
-					</p>
+		<ol class="roles">
+			<template v-for="e in entries" :key="e.key">
+				<!-- A single job -->
+				<li v-if="e.type === 'role'" class="role row" v-editable="e.role.content">
+					<p class="role__when">{{ when(e.role.content.start, e.role.content.end) }}</p>
 					<div class="role__main">
-						<h3 class="role__org display">{{ r.content.org }}</h3>
-						<p class="role__title">
-							{{ r.content.title }}
-							<span v-if="kindLabel[r.content.kind]" class="chip">{{ kindLabel[r.content.kind] }}</span>
-						</p>
-						<p v-if="r.content.essence" class="role__essence">{{ r.content.essence }}</p>
-						<div v-if="r.content.highlights?.content?.length" class="prose role__hl"><StoryblokRichText :doc="r.content.highlights" /></div>
-						<p v-if="r.content.tools" class="role__tools mono">{{ r.content.tools }}</p>
-						<ul v-if="r.content.cases?.length" class="chips role__cases" aria-label="Cases from this role">
-							<template v-for="c in r.content.cases" :key="c.uuid || c">
-								<li v-if="typeof c === 'object'">
-									<a class="chip" :href="`/#${caseAnchor(c)}`">Case: {{ c.content?.title || c.name }}</a>
-								</li>
-							</template>
-						</ul>
+						<h3 class="role__title">{{ e.role.content.title }}, {{ e.role.content.org }}</h3>
+						<TimelineRoleBody :role="e.role" />
 					</div>
 				</li>
-			</ol>
-			<aside v-if="blok.extras?.length" class="extras" aria-label="Alongside">
-				<StoryblokComponent v-for="x in blok.extras" :key="x._uid" :blok="x" />
-			</aside>
-		</div>
+
+				<!-- A freelance period, with its jobs inside -->
+				<li v-else class="group row" v-editable="e.source?.content">
+					<div class="group__when">
+						<p>{{ when(e.start, e.end) }}</p>
+						<p class="group__kind">Freelance</p>
+					</div>
+					<div class="group__main">
+						<h3 class="group__title">{{ e.title }}</h3>
+						<template v-if="e.source">
+							<p v-if="e.source.content.essence">{{ e.source.content.essence }}</p>
+						</template>
+						<ol class="group__items">
+							<li v-for="r in e.roles ?? []" :key="r.uuid" class="job" v-editable="r.content">
+								<p class="job__when">
+									{{ when(r.content.start, r.content.end) }}
+									<template v-if="kindLabel[r.content.kind]"> · {{ kindLabel[r.content.kind] }}</template>
+								</p>
+								<h4 class="job__title">{{ r.content.title }}, {{ r.content.org }}</h4>
+								<TimelineRoleBody :role="r" />
+							</li>
+							<li v-for="j in e.jobs ?? []" :key="j.name + j.text" class="job">
+								<h4 v-if="j.name" class="job__title">{{ j.name }}</h4>
+								<p>{{ j.text }}</p>
+							</li>
+						</ol>
+						<p v-if="e.source?.content.tools" class="role__tools">{{ e.source.content.tools }}</p>
+					</div>
+				</li>
+			</template>
+		</ol>
+		<aside v-if="blok.extras?.length" class="extras" aria-label="Alongside">
+			<StoryblokComponent v-for="x in blok.extras" :key="x._uid" :blok="x" />
+		</aside>
 	</section>
 </template>
 
 <style scoped>
-.record {
-	display: grid;
-	grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
-	gap: 40px;
-	align-items: start;
-}
 .roles {
 	list-style: none;
 	margin: 0;
 	padding: 0;
-	border-top: 3px solid var(--ink);
 }
-.role {
-	display: grid;
-	grid-template-columns: minmax(0, 2fr) minmax(0, 7fr);
-	gap: 12px 24px;
-	padding-block: 22px;
-	border-bottom: 1px solid var(--ink);
+.role,
+.group {
+	padding-block: 18px;
 }
-.role__when {
-	font-size: var(--step-2);
-	font-stretch: 50%;
-	line-height: 0.9;
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-	align-items: flex-start;
-}
-.role__when span:last-child {
-	color: var(--red);
-}
-.role__dash {
-	width: 28px;
-	height: 5px;
-	background: var(--ink);
-	transform: rotate(-18deg);
-}
-.role__main {
-	display: grid;
-	gap: 10px;
-	max-width: var(--measure);
-	background: var(--paper);
-	padding-right: 8px;
-}
-.role__org {
-	font-size: var(--step-2);
-	font-stretch: 58%;
-}
-.role__title {
-	font-weight: 500;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	align-items: center;
-}
-.role__essence {
-	font-size: 1.08rem;
-	line-height: 1.5;
-}
-.role__hl {
-	font-size: 0.96rem;
-}
-.role__tools {
-	font-size: 0.78rem;
+.role__when,
+.group__when {
 	color: var(--ink-2);
 }
-.role__cases .chip {
-	color: var(--red-ink);
+.role__main,
+.group__main {
+	display: grid;
+	gap: 6px;
+	max-width: var(--measure);
+}
+.role__title,
+.group__title {
+	font-size: 1.0625rem;
+	letter-spacing: 0;
+	line-height: 1.6;
+}
+
+/* Groups carry the heavy marker rule; their jobs sit inside on hairlines. */
+.group {
+	border-top: 4px solid var(--ink);
+	padding-top: 15px;
+}
+.group + .role,
+.group + .group {
+	border-top-color: var(--rule);
+}
+.group__kind {
+	font-size: var(--step--1);
+}
+.group__items {
+	list-style: none;
+	margin: 10px 0 4px;
+	padding: 0;
+}
+.job {
+	display: grid;
+	gap: 4px;
+	border-top: 1px solid var(--rule);
+	padding-block: 14px;
+	font-size: 0.95rem;
+}
+.job__when {
+	color: var(--ink-2);
+	font-size: var(--step--1);
+}
+.job__title {
+	font-size: 1rem;
+	letter-spacing: 0;
+}
+.role__tools {
+	color: var(--ink-2);
+	font-size: 0.95rem;
 }
 .extras {
 	display: grid;
-	gap: 28px;
-	position: sticky;
-	top: 80px;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+	gap: 28px var(--col-gap);
+	margin-top: 56px;
+	border-top: 1px solid var(--rule);
+	padding-top: 24px;
 }
-@media (max-width: 900px) {
-	.record {
-		grid-template-columns: 1fr;
+@media (max-width: 820px) {
+	.role,
+	.group {
+		gap: 2px;
 	}
-	.extras {
-		position: static;
-	}
-}
-@media (max-width: 560px) {
-	.role {
-		grid-template-columns: 1fr;
-	}
-	.role__when {
-		flex-direction: row;
-		align-items: center;
+	.group__when {
+		display: flex;
+		gap: 8px;
 	}
 }
 </style>

@@ -23,7 +23,7 @@ pre {
 	color: var(--paper);
 	padding: 18px 20px;
 	font: 0.86rem/1.6 var(--mono);
-	border-left: 6px solid var(--red);
+	border-left: 4px solid var(--ink);
 	position: relative;
 }
 pre[data-lang]::before {
@@ -32,8 +32,6 @@ pre[data-lang]::before {
 	right: 10px;
 	top: 6px;
 	font-size: 0.66rem;
-	text-transform: uppercase;
-	letter-spacing: 0.1em;
 	color: #8f8a80;
 }
 </style>

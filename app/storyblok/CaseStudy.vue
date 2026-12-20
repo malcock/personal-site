@@ -4,16 +4,17 @@ defineProps({ blok: Object, story: Object });
 
 <template>
 	<main class="wrap case-page">
-		<p class="case-page__back"><NuxtLink :to="'/#work'" class="label">← All work</NuxtLink></p>
+		<p class="case-page__back"><NuxtLink to="/#work">All work</NuxtLink></p>
 		<CaseCard :story="{ ...story, content: blok }" standalone />
 	</main>
 </template>
 
 <style scoped>
 .case-page {
-	padding-top: clamp(32px, 5vw, 64px);
+	padding-top: clamp(24px, 5vh, 48px);
 }
-.case-page__back a {
-	text-decoration: none;
+.case-page__back {
+	margin-bottom: 28px;
+	font-size: 0.95rem;
 }
 </style>

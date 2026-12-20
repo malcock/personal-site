@@ -31,7 +31,7 @@ defineProps({ blok: Object, story: Object });
 	display: grid;
 	gap: 16px;
 	padding-block: clamp(40px, 6vw, 72px) clamp(28px, 4vw, 48px);
-	border-bottom: 3px solid var(--ink);
+	border-bottom: 1px solid var(--rule);
 	margin-bottom: clamp(32px, 4vw, 48px);
 }
 .post__bar {
@@ -42,7 +42,6 @@ defineProps({ blok: Object, story: Object });
 	width: min(52%, 440px);
 	height: clamp(24px, 3.4vw, 42px);
 	background: var(--red);
-	transform: rotate(-6deg);
 	transform-origin: left;
 }
 .post__title {

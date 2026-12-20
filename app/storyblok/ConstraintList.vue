@@ -17,7 +17,7 @@ defineProps({ blok: Object });
 	gap: 12px;
 }
 .cons h4 {
-	font-family: var(--mono);
+	font-family: var(--sans);
 	line-height: 1.3;
 }
 .cons ul {

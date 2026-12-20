@@ -22,7 +22,6 @@ defineProps({ blok: Object });
 }
 .opt__title {
 	font-size: var(--step-1);
-	font-stretch: 65%;
 	color: var(--ink);
 }
 .opt__text {

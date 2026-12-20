@@ -1,5 +1,5 @@
 <script setup>
-const props = defineProps({ blok: Object, offset: { type: Number, default: 0 } });
+const props = defineProps({ blok: Object });
 // Unresolved references arrive as UUID strings (e.g. an unpublished case); skip them.
 const cases = computed(() => (props.blok.cases ?? []).filter((c) => c && typeof c === 'object'));
 </script>
@@ -9,10 +9,10 @@ const cases = computed(() => (props.blok.cases ?? []).filter((c) => c && typeof 
 		<SectionHead :label="blok.label" :heading="blok.heading" />
 		<p v-if="blok.intro" class="sec-intro">{{ blok.intro }}</p>
 		<div class="case-list">
-			<CaseCard v-for="(c, i) in cases" :key="c.uuid" :story="c" :index="offset + i" />
+			<CaseCard v-for="c in cases" :key="c.uuid" :story="c" />
 		</div>
 		<div v-if="blok.more?.length" class="case-more">
-			<p class="label case-more__label">{{ blok.more_label || 'Also' }}</p>
+			<h3 class="case-more__label">{{ blok.more_label || 'Also' }}</h3>
 			<ul class="case-more__list">
 				<StoryblokComponent v-for="item in blok.more" :key="item._uid" :blok="item" />
 			</ul>
@@ -21,13 +21,12 @@ const cases = computed(() => (props.blok.cases ?? []).filter((c) => c && typeof 
 </template>
 
 <style scoped>
-.case-list {
-	border-top: 3px solid var(--ink);
-}
 .case-more {
-	display: grid;
-	gap: 12px;
-	margin-top: clamp(28px, 4vw, 44px);
+	margin-top: 24px;
+}
+.case-more__label {
+	font-size: 1.0625rem;
+	margin-bottom: 14px;
 }
 .case-more__list {
 	list-style: none;

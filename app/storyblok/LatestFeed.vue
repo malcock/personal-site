@@ -35,7 +35,7 @@ const { data: items } = await useAsyncData(
 		<SectionHead :label="blok.label" :heading="blok.heading" />
 		<ol v-if="items.length" class="feed">
 			<li v-for="it in items" :key="it.uuid" class="feed__item">
-				<time class="label" :datetime="it.date?.slice(0, 10)">{{ formatDate(it.date) }}</time>
+				<time class="feed__date" :datetime="it.date?.slice(0, 10)">{{ formatDate(it.date) }}</time>
 				<div class="feed__main">
 					<h3 class="feed__title display">
 						<NuxtLink :to="it.path">{{ it.title }}</NuxtLink>
@@ -47,7 +47,7 @@ const { data: items } = await useAsyncData(
 		</ol>
 		<p v-else class="feed__empty">{{ blok.empty_text || 'Nothing here yet.' }}</p>
 		<p v-if="blok.more_label && !onFolderPage" class="feed__more">
-			<NuxtLink :to="`/${folder}`" class="chip">{{ blok.more_label }} →</NuxtLink>
+			<NuxtLink :to="`/${folder}`">{{ blok.more_label }}</NuxtLink>
 		</p>
 	</section>
 </template>
@@ -57,24 +57,24 @@ const { data: items } = await useAsyncData(
 	list-style: none;
 	margin: 0;
 	padding: 0;
-	border-top: 3px solid var(--ink);
 }
 .feed__item {
 	display: grid;
-	grid-template-columns: 140px minmax(0, 1fr) auto;
-	gap: 8px 24px;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) auto;
+	gap: 8px var(--col-gap);
 	align-items: baseline;
 	padding-block: 18px;
-	border-bottom: 1px solid var(--rule);
+	border-top: 1px solid var(--rule);
+}
+.feed__date {
+	color: var(--ink-2);
 }
 .feed__main {
 	display: grid;
 	gap: 6px;
 }
 .feed__title {
-	font-size: var(--step-2);
-	font-stretch: 60%;
-	text-transform: uppercase;
+	font-size: 1.125rem;
 }
 .feed__title a {
 	text-decoration: none;
@@ -88,13 +88,13 @@ const { data: items } = await useAsyncData(
 }
 .feed__empty {
 	color: var(--ink-2);
-	border-top: 3px solid var(--ink);
+	border-top: 1px solid var(--rule);
 	padding-top: 16px;
 }
 .feed__more {
 	margin-top: 20px;
 }
-@media (max-width: 640px) {
+@media (max-width: 820px) {
 	.feed__item {
 		grid-template-columns: 1fr;
 	}

@@ -17,7 +17,8 @@ defineProps({ blok: Object });
 	margin: 0;
 	display: grid;
 	gap: 12px;
-	padding-left: clamp(36px, 6vw, 84px);
+	border-left: 4px solid var(--ink);
+	padding-left: 20px;
 	max-width: 62rem;
 }
 .finding__wedge {
@@ -32,8 +33,7 @@ defineProps({ blok: Object });
 .finding__quote {
 	margin: 0;
 	font-family: var(--display);
-	font-weight: 700;
-	font-stretch: 75%;
+	font-weight: 600;
 	font-size: var(--step-2);
 	line-height: 1.12;
 	text-wrap: balance;

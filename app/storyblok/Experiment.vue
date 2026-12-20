@@ -38,7 +38,7 @@ const statusLabel = { live: 'Live', wip: 'In progress', archived: 'Archived' };
 	display: grid;
 	gap: 16px;
 	padding-block: clamp(40px, 6vw, 72px) clamp(28px, 4vw, 48px);
-	border-bottom: 3px solid var(--ink);
+	border-bottom: 1px solid var(--rule);
 	margin-bottom: clamp(32px, 4vw, 48px);
 }
 .exp__ring {
@@ -57,8 +57,7 @@ const statusLabel = { live: 'Live', wip: 'In progress', archived: 'Archived' };
 }
 .exp__q {
 	font-family: var(--display);
-	font-weight: 700;
-	font-stretch: 75%;
+	font-weight: 600;
 	font-size: var(--step-2);
 	line-height: 1.1;
 	max-width: 30ch;

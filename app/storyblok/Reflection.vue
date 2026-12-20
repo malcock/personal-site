@@ -14,18 +14,11 @@ defineProps({ blok: Object });
 	display: grid;
 	grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 	gap: 16px 32px;
-	background: var(--ink);
-	color: var(--paper);
-	padding: clamp(20px, 3vw, 32px);
-	--ink-2: #b4afa5;
-	--red-ink: #ff8a7e;
+	border-top: 4px solid var(--ink);
+	padding-top: 12px;
 }
 .refl__heading {
-	font-size: var(--step-2);
-	font-stretch: 58%;
-	color: var(--paper);
-	border-top: 6px solid var(--red);
-	padding-top: 12px;
+	font-size: 1.25rem;
 	align-self: start;
 }
 @media (max-width: 700px) {

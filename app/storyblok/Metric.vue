@@ -19,14 +19,14 @@ defineProps({ blok: Object });
 	grid-template-columns: auto minmax(0, 1fr);
 	gap: 8px 24px;
 	align-items: end;
-	border-top: 3px solid currentColor;
+	border-top: 4px solid var(--ink);
 	padding-top: 12px;
 }
 .metric__fig {
-	font-size: clamp(3.2rem, 9vw, 6.4rem);
-	line-height: 0.8;
+	font-size: clamp(2.4rem, 5vw, 3.6rem);
+	line-height: 1;
+	letter-spacing: -0.03em;
 	color: var(--red);
-	font-stretch: 50%;
 }
 figcaption {
 	display: grid;
