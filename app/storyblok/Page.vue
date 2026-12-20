@@ -1,14 +1,11 @@
 <script setup>
 import { lifecycle } from '~/data/lifecycle';
-import { applyHomeOverrides, lifecycleSlot } from '~/data/overrides';
+import { lifecycleSlot } from '~/data/overrides';
 
 const props = defineProps({ blok: Object, story: Object });
 const isHome = computed(() => props.story?.full_slug === 'home');
 const opensWithHero = computed(() => props.blok?.body?.[0]?.component === 'hero_statement');
-const body = computed(() => {
-	const raw = props.blok?.body ?? [];
-	return isHome.value ? applyHomeOverrides(raw) : raw;
-});
+const body = computed(() => props.blok?.body ?? []);
 /** The lifecycle table comes from local data until the home story has its own block. */
 const localLifecycle = computed(() =>
 	isHome.value && !body.value.some((b) => b.component === 'lifecycle') ? lifecycle : null,
