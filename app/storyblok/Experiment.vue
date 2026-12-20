@@ -70,7 +70,7 @@ const statusLabel = { live: 'Live', wip: 'In progress', archived: 'Archived' };
 	background: var(--paper);
 }
 .exp__body {
-	font-size: 1.1rem;
+	font-size: var(--text-lg);
 	line-height: 1.7;
 }
 </style>

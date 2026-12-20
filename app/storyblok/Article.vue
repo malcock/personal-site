@@ -54,7 +54,7 @@ defineProps({ blok: Object, story: Object });
 	max-width: 52ch;
 }
 .post__body {
-	font-size: 1.1rem;
+	font-size: var(--text-lg);
 	line-height: 1.7;
 	gap: 1.15em;
 }

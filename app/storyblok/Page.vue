@@ -40,7 +40,7 @@ const slot = computed(() => (localLifecycle.value ? lifecycleSlot(body.value) : 
 	max-width: 20em;
 }
 .page-title__lede {
-	font-size: 1.125rem;
+	font-size: var(--text-lg);
 	color: var(--ink-2);
 	max-width: var(--measure);
 }

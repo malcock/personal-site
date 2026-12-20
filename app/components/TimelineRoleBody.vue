@@ -18,16 +18,16 @@ const cases = computed(() => (c.value.cases ?? []).filter((x) => x && typeof x =
 
 <style scoped>
 .rb__hl {
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 }
 .rb__tools {
 	color: var(--ink-2);
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 }
 .rb__cases {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 4px 20px;
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 }
 </style>

@@ -25,10 +25,11 @@ const external = computed(() => isExternal(href.value));
 
 <style scoped>
 .item {
-	padding-block: 18px;
+	padding-block: 20px;
 }
 .item__years {
 	color: var(--ink-2);
+	font-variant-numeric: tabular-nums;
 }
 .item__main {
 	display: grid;
@@ -36,7 +37,7 @@ const external = computed(() => isExternal(href.value));
 	max-width: var(--measure);
 }
 .item__title {
-	font-size: 1.0625rem;
+	font-size: var(--step-0);
 	letter-spacing: 0;
 }
 .item__tags {

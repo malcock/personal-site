@@ -25,7 +25,7 @@ defineProps({ blok: Object });
 	color: var(--ink);
 }
 .opt__text {
-	font-size: 0.94rem;
+	font-size: var(--text-dense);
 }
 .opt--chosen {
 	border: 3px solid var(--red);

@@ -93,7 +93,7 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 /* ---------- home entry ---------- */
 /* Meta | body, with the outcome under the meta; from 1100px the outcome gets a column of its own. */
 .case {
-	padding-block: 34px 40px;
+	padding-block: 32px 40px;
 	scroll-margin-top: 12px;
 	/* Body spans both rows; the second row absorbs its height so the outcome sits right under the meta. */
 	grid-template-rows: auto 1fr;
@@ -107,7 +107,7 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 	grid-row: 2;
 	align-self: start;
 	display: grid;
-	gap: 6px;
+	gap: 8px;
 	margin-top: 20px;
 }
 .case__body {
@@ -123,7 +123,7 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 }
 .case__olabel {
 	color: var(--ink-2);
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 	line-height: 1.45;
 }
 @media (min-width: 1100px) {
@@ -161,7 +161,7 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 }
 .case__meta p + p {
 	color: var(--ink-2);
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 	line-height: 1.45;
 }
 .case__body {
@@ -172,11 +172,9 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 }
 .case__question {
 	font-size: var(--step-2);
-	margin-top: -2px;
 }
 .case__name {
 	font-size: var(--step-2);
-	letter-spacing: -0.018em;
 	margin-bottom: 4px;
 }
 .case__name a,
@@ -195,7 +193,7 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 	align-items: end;
 	width: 100%;
 	border-top: 4px solid var(--ink);
-	padding-top: 14px;
+	padding-top: 16px;
 	margin-block: 4px 8px;
 }
 .outcome__fig {
@@ -207,7 +205,7 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 }
 .outcome__label {
 	color: var(--ink-2);
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 	line-height: 1.45;
 	max-width: 24em;
 	padding-bottom: 4px;
@@ -232,7 +230,7 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 }
 .reframe dd {
 	margin: 4px 0 0;
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 	line-height: 1.5;
 }
 @media (max-width: 560px) {
@@ -256,20 +254,20 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 }
 .cs__section {
 	border-top: 0;
-	padding-bottom: 52px;
+	padding-bottom: 48px;
 }
 .cs__section h2 {
-	font-size: 1.25rem;
+	font-size: var(--step-1);
 }
 .cs__text {
 	display: grid;
-	gap: 14px;
+	gap: 16px;
 	max-width: var(--measure);
-	font-size: 1.125rem;
+	font-size: var(--text-lg);
 }
 .cs__body {
 	display: grid;
-	gap: clamp(36px, 5vw, 52px);
+	gap: clamp(36px, 5vw, 48px);
 	/* Body blocks sit in the content column of the 1fr / 3fr grid. */
 	padding-left: calc(25% + var(--col-gap) * 0.75);
 }

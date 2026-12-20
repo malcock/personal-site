@@ -15,6 +15,6 @@ defineProps({ blok: Object, story: Object });
 }
 .case-page__back {
 	margin-bottom: 28px;
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 }
 </style>

@@ -60,21 +60,27 @@ const { data: items } = await useAsyncData(
 }
 .feed__item {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) auto;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
 	gap: 8px var(--col-gap);
 	align-items: baseline;
-	padding-block: 18px;
+	padding-block: 20px;
 	border-top: 1px solid var(--rule);
 }
 .feed__date {
 	color: var(--ink-2);
+	font-variant-numeric: tabular-nums;
+}
+/* The status tag sits under the entry, in the content column, so the column keeps its edge. */
+.feed__status {
+	grid-column: 2;
+	justify-self: start;
 }
 .feed__main {
 	display: grid;
-	gap: 6px;
+	gap: 4px;
 }
 .feed__title {
-	font-size: 1.125rem;
+	font-size: var(--text-lg);
 }
 .feed__title a {
 	text-decoration: none;
@@ -97,6 +103,9 @@ const { data: items } = await useAsyncData(
 @media (max-width: 820px) {
 	.feed__item {
 		grid-template-columns: 1fr;
+	}
+	.feed__status {
+		grid-column: auto;
 	}
 }
 </style>

@@ -39,7 +39,7 @@ defineProps({ blok: Object });
 	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 	gap: 20px clamp(32px, 6vw, 96px);
 	border-top: 4px solid var(--ink);
-	padding-top: 18px;
+	padding-top: 20px;
 }
 .hero__sub {
 	font-size: clamp(1.125rem, 1.5vw, 1.35rem);
@@ -48,13 +48,13 @@ defineProps({ blok: Object });
 }
 .hero__side {
 	display: grid;
-	gap: 18px;
+	gap: 16px;
 	align-content: start;
 	justify-items: start;
 }
 .hero__avail {
 	color: var(--ink-2);
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 }
 .hero__acts {
 	display: flex;

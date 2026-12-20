@@ -32,7 +32,7 @@ defineProps({ blok: Object });
 	border: 2px solid currentColor;
 	padding: 8px 12px;
 	font-weight: 500;
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 	position: relative;
 }
 .cons li::before {

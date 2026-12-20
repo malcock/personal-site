@@ -18,7 +18,7 @@ defineProps({ blok: Object });
 	padding-top: 12px;
 }
 .refl__heading {
-	font-size: 1.25rem;
+	font-size: var(--step-1);
 	align-self: start;
 }
 @media (max-width: 700px) {

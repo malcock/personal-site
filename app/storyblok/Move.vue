@@ -20,7 +20,7 @@ const proof = computed(() => (props.blok.proof && typeof props.blok.proof === 'o
 	grid-template-rows: auto auto 1fr auto;
 	gap: 8px;
 	border-top: 4px solid var(--ink);
-	padding-top: 10px;
+	padding-top: 12px;
 	align-content: start;
 }
 .move__step {
@@ -29,14 +29,14 @@ const proof = computed(() => (props.blok.proof && typeof props.blok.proof === 'o
 	font-variant-numeric: tabular-nums;
 }
 .move__title {
-	font-size: 1.125rem;
+	font-size: var(--text-lg);
 }
 .move__text {
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 	line-height: 1.5;
 }
 .move__proof {
-	font-size: 0.95rem;
-	margin-top: 6px;
+	font-size: var(--text-dense);
+	margin-top: 4px;
 }
 </style>

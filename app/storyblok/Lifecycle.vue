@@ -57,20 +57,31 @@ table {
 	border-spacing: 0;
 	table-layout: fixed;
 }
+/* The project column matches the meta column of the 1fr / 3fr rows above, so phases start on the content edge. */
+.life {
+	container-type: inline-size;
+}
+/* Table cells ignore percentages mixed into calc(), so measure against the section instead. */
+thead td:first-child {
+	width: calc((100cqi - var(--col-gap)) / 4 + var(--col-gap));
+}
+tbody th span {
+	font-variant-numeric: tabular-nums;
+}
 th,
 td {
 	text-align: left;
 	vertical-align: top;
-	padding: 0 20px 0 0;
+	padding: 0 24px 0 0;
 }
 thead th {
-	font-size: 1.0625rem;
-	padding-bottom: 22px;
+	font-size: var(--step-0);
+	padding-bottom: 24px;
 }
 thead span {
 	display: block;
 	font-weight: 400;
-	font-size: 0.9rem;
+	font-size: var(--step--1);
 	line-height: 1.45;
 	color: var(--ink-2);
 	margin-top: 4px;
@@ -79,18 +90,18 @@ thead span {
 tbody th,
 tbody td {
 	border-top: 1px solid var(--rule);
-	padding-top: 11px;
-	padding-bottom: 17px;
+	padding-top: 12px;
+	padding-bottom: 16px;
 	line-height: 1.42;
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 }
 tbody th {
-	font-size: 1rem;
+	font-size: var(--step-0);
 }
 tbody th span {
 	display: block;
 	font-weight: 400;
-	font-size: 0.9rem;
+	font-size: var(--step--1);
 	color: var(--ink-2);
 }
 tbody td.on {
@@ -99,8 +110,8 @@ tbody td.on {
 }
 .life__note {
 	color: var(--ink-2);
-	font-size: 0.95rem;
-	margin-top: 14px;
+	font-size: var(--text-dense);
+	margin-top: 16px;
 }
 @media (max-width: 820px) {
 	table,
@@ -131,7 +142,7 @@ tbody td.on {
 		display: flex;
 		justify-content: space-between;
 		gap: 12px;
-		font-size: 1.1rem;
+		font-size: var(--text-lg);
 		margin-bottom: 8px;
 	}
 	tbody td:not(.on) {
@@ -140,8 +151,8 @@ tbody td.on {
 	tbody td.on {
 		display: grid;
 		grid-template-columns: 6.6rem 1fr;
-		padding: 5px 0;
-		font-size: 1rem;
+		padding: 4px 0;
+		font-size: var(--step-0);
 	}
 	td.on::before {
 		content: attr(data-s);

@@ -109,29 +109,30 @@ const entries = computed(() => {
 }
 .role,
 .group {
-	padding-block: 18px;
+	padding-block: 20px;
 }
 .role__when,
 .group__when {
 	color: var(--ink-2);
+	font-variant-numeric: tabular-nums;
 }
 .role__main,
 .group__main {
 	display: grid;
-	gap: 6px;
+	gap: 4px;
 	max-width: var(--measure);
 }
 .role__title,
 .group__title {
-	font-size: 1.0625rem;
+	font-size: var(--step-0);
 	letter-spacing: 0;
 	line-height: 1.6;
 }
 
 /* Groups carry the heavy marker rule; their jobs sit inside on hairlines. */
 .group {
-	border-top: 4px solid var(--ink);
-	padding-top: 15px;
+	border-top: 1px solid var(--ink);
+	padding-top: 20px;
 }
 .group + .role,
 .group + .group {
@@ -142,27 +143,28 @@ const entries = computed(() => {
 }
 .group__items {
 	list-style: none;
-	margin: 10px 0 4px;
+	margin: 8px 0 4px;
 	padding: 0;
 }
 .job {
 	display: grid;
 	gap: 4px;
 	border-top: 1px solid var(--rule);
-	padding-block: 14px;
-	font-size: 0.95rem;
+	padding-block: 16px;
+	font-size: var(--text-dense);
 }
 .job__when {
 	color: var(--ink-2);
+	font-variant-numeric: tabular-nums;
 	font-size: var(--step--1);
 }
 .job__title {
-	font-size: 1rem;
+	font-size: var(--step-0);
 	letter-spacing: 0;
 }
 .role__tools {
 	color: var(--ink-2);
-	font-size: 0.95rem;
+	font-size: var(--text-dense);
 }
 .extras {
 	display: grid;

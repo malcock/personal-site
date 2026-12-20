@@ -25,8 +25,8 @@ const cases = computed(() => (props.blok.cases ?? []).filter((c) => c && typeof 
 	margin-top: 24px;
 }
 .case-more__label {
-	font-size: 1.0625rem;
-	margin-bottom: 14px;
+	font-size: var(--step-0);
+	margin-bottom: 16px;
 }
 .case-more__list {
 	list-style: none;

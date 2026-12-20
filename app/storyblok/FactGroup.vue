@@ -28,6 +28,6 @@ defineProps({ blok: Object });
 	padding: 0;
 	display: grid;
 	gap: 8px;
-	font-size: 0.94rem;
+	font-size: var(--text-dense);
 }
 </style>

@@ -86,7 +86,7 @@ const after = computed(() => nodes.value.filter((n) => n.side === 'after'));
 	line-height: 1.05;
 }
 .node__note {
-	font-size: 0.9rem;
+	font-size: var(--step--1);
 	color: var(--ink-2);
 }
 
