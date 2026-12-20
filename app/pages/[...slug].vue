@@ -1,6 +1,4 @@
 <script setup>
-import { applyStoryOverrides } from '~/data/overrides';
-
 const route = useRoute();
 const config = useRuntimeConfig();
 const parts = route.params.slug || [];
@@ -37,9 +35,7 @@ if (!story.value) {
 	throw createError({ statusCode: 404, statusMessage: 'Not found', fatal: true });
 }
 
-/** CMS edits that can't be saved in Storyblok yet are applied here. */
-const page = computed(() => applyStoryOverrides(story.value));
-const content = computed(() => page.value?.content ?? {});
+const content = computed(() => story.value?.content ?? {});
 const title = computed(() => {
 	const c = content.value;
 	const own = c.seo_title || c.title;
@@ -63,5 +59,5 @@ useHead({ link: [{ rel: 'canonical', href: `${config.public.siteUrl}${storyPath(
 </script>
 
 <template>
-	<StoryblokComponent v-if="page" :blok="page.content" :story="page" />
+	<StoryblokComponent v-if="story" :blok="story.content" :story="story" />
 </template>
