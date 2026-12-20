@@ -22,7 +22,6 @@ const year = new Date().getFullYear();
 	<footer class="foot">
 		<div class="wrap foot__inner">
 			<span>© {{ year }} Martin Alcock, Sheffield</span>
-			<span>Built with Nuxt and Storyblok. Flat HTML on Cloudflare.</span>
 		</div>
 	</footer>
 </template>
