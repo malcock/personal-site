@@ -52,14 +52,14 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 	<!-- Home page entry -->
 	<article v-else v-editable="c" class="case row" :id="caseAnchor(story)">
 		<div class="case__meta">
-			<!-- Without a question, the client name is the heading and the right column opens on the outcome. -->
-			<p v-if="c.question"><b>{{ name }}</b></p>
+			<!-- The name looks the same either way; it is only the heading when there's no question to lead with. -->
+			<p v-if="c.question" class="case__name">{{ name }}</p>
 			<h3 v-else class="case__name">
 				<NuxtLink v-if="hasBody" :to="storyPath(story)">{{ name }}</NuxtLink>
 				<template v-else>{{ name }}</template>
 			</h3>
-			<p v-if="c.role">{{ c.role }}</p>
-			<p v-if="c.period">{{ c.period }}</p>
+			<p v-if="c.role" class="case__role">{{ c.role }}</p>
+			<p v-if="c.period" class="case__period">{{ c.period }}</p>
 		</div>
 		<p v-if="c.outcome_figure" class="case__outcome">
 			<b class="case__fig">{{ c.outcome_figure }}</b>
@@ -159,7 +159,7 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 		max-width: 22em;
 	}
 }
-.case__meta p + p {
+.case__period {
 	color: var(--ink-2);
 	font-size: var(--text-dense);
 	line-height: 1.45;
@@ -175,6 +175,9 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 }
 .case__name {
 	font-size: var(--step-2);
+	font-weight: 600;
+	line-height: 1.2;
+	text-wrap: balance;
 	margin-bottom: 4px;
 }
 .case__name a,
