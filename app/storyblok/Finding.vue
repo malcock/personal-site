@@ -21,6 +21,12 @@ defineProps({ blok: Object });
 	padding-left: 20px;
 	max-width: 62rem;
 }
+/* With room in the margin, the rule hangs outside the text column like hanging punctuation. */
+@media (min-width: 821px) {
+	.finding {
+		margin-left: -24px;
+	}
+}
 .finding__wedge {
 	position: absolute;
 	left: 0;
