@@ -21,11 +21,20 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 			<p v-if="c.question"><b>{{ name }}</b></p>
 			<h1>{{ c.question || name }}</h1>
 		</header>
-		<div v-if="lead.length" class="cs__strip">
+		<!--
+			The spec strip (client, role, status) is rendered twice and one copy is hidden:
+			a full-width strip above the short version below 1100px, the left rail from 1100px.
+		-->
+		<div v-if="lead.length" class="cs__strip cs__strip--top">
 			<StoryblokComponent v-for="b in lead" :key="b._uid" :blok="b" />
 		</div>
 		<div class="cs__section row">
-			<h2>The short version</h2>
+			<div class="cs__rail">
+				<h2>The short version</h2>
+				<div v-if="lead.length" class="cs__strip cs__strip--rail">
+					<StoryblokComponent v-for="b in lead" :key="b._uid" :blok="b" />
+				</div>
+			</div>
 			<div class="cs__text">
 				<p v-if="c.summary">{{ c.summary }}</p>
 				<dl class="reframe">
@@ -38,11 +47,11 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 						<dd>{{ c.actually }}</dd>
 					</div>
 				</dl>
-				<p v-if="c.outcome_figure" class="outcome">
-					<b class="outcome__fig">{{ c.outcome_figure }}</b>
-				<span v-if="c.outcome_label" class="outcome__label">{{ c.outcome_label }}</span>
-				</p>
 			</div>
+			<p v-if="c.outcome_figure" class="outcome cs__outcome">
+				<b class="outcome__fig">{{ c.outcome_figure }}</b>
+				<span v-if="c.outcome_label" class="outcome__label">{{ c.outcome_label }}</span>
+			</p>
 		</div>
 		<div v-if="rest.length" class="cs__body">
 			<StoryblokComponent v-for="b in rest" :key="b._uid" :blok="b" />
@@ -252,8 +261,41 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 	font-size: var(--step-4);
 	max-width: 20em;
 }
-.cs__strip {
+.cs__strip--top {
 	margin-bottom: 56px;
+}
+.cs__strip--rail {
+	display: none;
+	margin-top: 24px;
+}
+.cs__strip--rail :deep(.strip) {
+	display: grid;
+	gap: 14px;
+	border: 0;
+	padding: 0;
+}
+/* Muted, so the rail supports the summary rather than competing with it. */
+.cs__strip--rail :deep(.spec) {
+	gap: 2px;
+}
+.cs__strip--rail :deep(dt) {
+	font-size: var(--step--1);
+}
+.cs__strip--rail :deep(dd) {
+	font-weight: 400;
+	font-size: var(--text-dense);
+}
+@media (min-width: 1100px) {
+	.cs__strip--top {
+		display: none;
+	}
+	.cs__strip--rail {
+		display: block;
+	}
+	/* The rail runs alongside the text and the outcome. */
+	.cs__rail {
+		grid-row: 1 / span 2;
+	}
 }
 .cs__section {
 	border-top: 0;
@@ -265,14 +307,54 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 .cs__text {
 	display: grid;
 	gap: 16px;
+	/* The rail can be taller than the text; keep the text packed at the top. */
+	align-content: start;
+	align-self: start;
 	max-width: var(--measure);
 	font-size: var(--text-lg);
+}
+/* Below 1100px the outcome sits under the text; from 1100px it gets a right-hand column. */
+.cs__outcome {
+	grid-column: 2;
+	max-width: var(--measure);
+	margin-top: 12px;
+}
+@media (min-width: 1100px) {
+	.cs__section {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+	}
+	.cs__outcome {
+		container-type: inline-size;
+	}
+	.cs__outcome .outcome__fig {
+		/* Sized to the column so a wide figure like "6 weeks" never spills out. */
+		font-size: clamp(2.4rem, 22cqi, 4.75rem);
+	}
+	.cs__outcome {
+		grid-column: 3;
+		grid-row: 1 / span 2;
+		grid-template-columns: 1fr;
+		align-content: start;
+		align-self: start;
+		margin-top: 0;
+	}
+}
+@media (max-width: 820px) {
+	.cs__outcome {
+		grid-column: auto;
+	}
 }
 .cs__body {
 	display: grid;
 	gap: clamp(36px, 5vw, 48px);
 	/* Body blocks sit in the content column of the 1fr / 3fr grid. */
 	padding-left: calc(25% + var(--col-gap) * 0.75);
+}
+@media (min-width: 1100px) {
+	/* Matches the content column of the 1fr / 2fr / 1fr short-version grid. */
+	.cs__body {
+		padding-left: calc(25% + var(--col-gap) * 0.5);
+	}
 }
 @media (max-width: 820px) {
 	.cs__body {
