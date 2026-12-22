@@ -61,7 +61,7 @@ export const lifecycle = {
       years: "At Razor",
       link: "/#case-on-demand-manufacturer",
       understand: "Found the real hold-up was getting to a price",
-      shape: "Moved the price ahead of the repair work",
+      shape: "Took the repair work out of quoting",
       build: "Designed and built the 3D front end",
     },
     {
