@@ -66,11 +66,11 @@ export const lifecycle = {
     },
     {
       _uid: "steelmaker",
-      project: "Specialist steelmaker",
+      project: "Sheffield steelworks",
       years: "At Razor",
       link: "/#case-steelmaker",
-      understand: "200+ people, shop floor to C‑suite",
-      shape: "Future-state vision for the board",
+      understand: "Leadership workshop, then 200+ people, shop floor to C‑suite",
+      shape: "A bedtime story, then a future-state vision for the board",
     },
     {
       _uid: "hospital",
