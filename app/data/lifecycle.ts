@@ -52,7 +52,7 @@ export const lifecycle = {
       years: "At Razor",
       link: "/#case-stairlift-manufacturer",
       understand: "Discovery, after years of failed attempts",
-      shape: "Two-week sprint to prove markerless AR could work",
+      shape: "Two-week sprint to prove LiDAR could work",
       build: "Built it in Unity on the iPad Pro’s LiDAR",
     },
     {
