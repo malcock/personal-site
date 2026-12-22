@@ -25,7 +25,7 @@ export const lifecycle = {
       link: "/#case-tubr",
       understand: "Talked to people in hospitality about how they work",
       shape: "Moved the app from chat to a dashboard feed",
-      build: "Rebuilt the customer experience in six weeks",
+      build: "Designed and built the new front end in six weeks",
       run: "Lead a small data team, and still ship code",
     },
     {
