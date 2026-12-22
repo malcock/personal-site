@@ -8,8 +8,7 @@ const statusLabel = { live: 'Live', wip: 'In progress', archived: 'Archived' };
 <template>
 	<main v-editable="blok" class="wrap exp">
 		<p class="exp__back"><NuxtLink to="/lab" class="label">← Lab</NuxtLink></p>
-		<header class="exp__head construct">
-			<span class="exp__ring" aria-hidden="true"></span>
+		<header class="exp__head">
 			<p class="label">
 				<time :datetime="blok.date?.slice(0, 10)">{{ formatDate(blok.date) }}</time>
 				· {{ statusLabel[blok.status] || 'Live' }}
@@ -40,16 +39,6 @@ const statusLabel = { live: 'Live', wip: 'In progress', archived: 'Archived' };
 	padding-block: clamp(40px, 6vw, 72px) clamp(28px, 4vw, 48px);
 	border-bottom: 1px solid var(--rule);
 	margin-bottom: clamp(32px, 4vw, 48px);
-}
-.exp__ring {
-	position: absolute;
-	right: 4%;
-	top: 30px;
-	width: clamp(70px, 12vw, 160px);
-	aspect-ratio: 1;
-	border-radius: 50%;
-	border: clamp(10px, 1.8vw, 22px) solid var(--red);
-	z-index: -1;
 }
 .exp__title {
 	font-size: clamp(2.6rem, 7vw, 5.6rem);

@@ -11,7 +11,15 @@ const alt = computed(() => props.blok?.alt || props.blok?.image?.alt || '');
 
 <template>
 	<figure v-if="src" v-editable="blok" class="fig">
-		<img :src="src" :alt="alt" v-bind="size" loading="lazy" decoding="async" />
+		<!-- Capped at the image's own width, so small images are never scaled up and blurred. -->
+		<img
+			:src="src"
+			:alt="alt"
+			v-bind="size"
+			:style="size.width ? { maxWidth: `${size.width}px` } : undefined"
+			loading="lazy"
+			decoding="async"
+		/>
 		<figcaption v-if="blok.caption" class="fig__cap">{{ blok.caption }}</figcaption>
 	</figure>
 </template>
