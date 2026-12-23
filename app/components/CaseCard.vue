@@ -184,7 +184,7 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 }
 .case__name {
 	font-size: var(--step-2);
-	font-weight: 600;
+	font-weight: 700;
 	line-height: 1.2;
 	text-wrap: balance;
 	margin-bottom: 4px;

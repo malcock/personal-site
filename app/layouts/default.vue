@@ -1,27 +1,54 @@
 <script setup>
 const nav = [
 	{ label: 'Work', href: '/#work' },
-	{ label: 'How I work', href: '/#approach' },
-	{ label: 'CV', href: '/#cv' },
-	{ label: 'Contact', href: '/#contact' },
+	{ label: 'About', href: '/#about' },
+	{ label: 'Writing', href: '/writing' },
+	{ label: 'Lab', href: '/lab' },
+	{ label: 'CV', href: '/cv' },
 ];
 const year = new Date().getFullYear();
+const open = ref(false);
+const toggle = ref(null);
+const route = useRoute();
+watch(() => route.fullPath, () => (open.value = false));
+
+function onEscape() {
+	if (!open.value) return;
+	open.value = false;
+	toggle.value?.focus();
+}
 </script>
 
 <template>
 	<a class="skip" href="#content">Skip to content</a>
-	<header class="top wrap">
-		<NuxtLink to="/" class="top__name">Martin Alcock</NuxtLink>
-		<nav aria-label="Main">
-			<NuxtLink v-for="item in nav" :key="item.href" :to="item.href">{{ item.label }}</NuxtLink>
-		</nav>
+	<header class="top" @keydown.esc="onEscape">
+		<div class="wrap">
+			<div class="top__bar">
+				<NuxtLink to="/" class="top__name"><SiteMark />Martin Alcock</NuxtLink>
+				<button
+					ref="toggle"
+					type="button"
+					class="top__toggle"
+					:aria-expanded="open"
+					aria-controls="main-nav"
+					@click="open = !open"
+				>
+					{{ open ? 'Close' : 'Menu' }}
+				</button>
+				<nav id="main-nav" aria-label="Main" :class="{ open }">
+					<NuxtLink v-for="item in nav" :key="item.href" :to="item.href" @click="open = false">{{ item.label }}</NuxtLink>
+					<NuxtLink to="/#contact" class="top__cta" @click="open = false">Get in touch</NuxtLink>
+				</nav>
+			</div>
+		</div>
 	</header>
-	<div id="content">
+	<div id="content" tabindex="-1">
 		<slot />
 	</div>
 	<footer class="foot">
 		<div class="wrap foot__inner">
 			<span>© {{ year }} Martin Alcock, Sheffield</span>
+			<a href="#content">Back to top</a>
 		</div>
 	</footer>
 </template>
@@ -39,35 +66,104 @@ const year = new Date().getFullYear();
 .skip:focus {
 	left: 8px;
 }
+#content:focus {
+	outline: none;
+}
 .top {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: var(--paper);
+}
+.top__bar {
 	display: flex;
-	flex-wrap: wrap;
 	justify-content: space-between;
 	align-items: center;
-	gap: 4px 28px;
-	padding-block: 24px;
+	gap: 28px;
+	min-height: 72px;
+	border-bottom: 1.5px solid var(--ink);
 }
 .top__name {
-	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	font-weight: 700;
+	font-size: 1.25rem;
+	letter-spacing: -0.045em;
 	text-decoration: none;
+	white-space: nowrap;
 }
 nav {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 0 28px;
+	align-items: center;
+	gap: clamp(16px, 2.6vw, 38px);
+	font-weight: 700;
+	font-size: var(--text-dense);
+	letter-spacing: -0.02em;
 }
 nav a {
 	text-decoration: none;
-	padding-block: 8px;
+	padding-block: 10px;
 }
 nav a:hover {
 	text-decoration: underline;
+	text-decoration-color: var(--fire);
+	text-decoration-thickness: 3px;
+	text-underline-offset: 0.4em;
+}
+nav .top__cta {
+	background: var(--ink);
+	color: var(--paper);
+	padding: 11px 18px;
+	border-radius: 2px;
+}
+nav .top__cta:hover {
+	background: #3a3a35;
+	text-decoration: none;
+}
+.top__toggle {
+	display: none;
+	font: 700 var(--text-dense) / 1 var(--sans);
+	color: inherit;
+	background: none;
+	border: 1.5px solid var(--ink);
+	border-radius: 2px;
+	padding: 12px 16px;
+	cursor: pointer;
 }
 @media (max-width: 820px) {
+	.top__bar {
+		flex-wrap: wrap;
+		gap: 0;
+	}
+	/* The name holds the bar's height, so it stays put when the menu opens below it. */
+	.top__name {
+		min-height: 72px;
+	}
+	.top__toggle {
+		display: block;
+	}
 	nav {
+		display: none;
 		width: 100%;
-		justify-content: space-between;
-		gap: 0 12px;
+		max-height: calc(100svh - 72px);
+		overflow-y: auto;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		padding-bottom: 20px;
+		font-size: var(--text-lg);
+	}
+	nav.open {
+		display: flex;
+	}
+	nav a {
+		padding-block: 12px;
+		border-top: 1px solid var(--rule);
+	}
+	nav .top__cta {
+		margin-top: 8px;
+		text-align: center;
 	}
 }
 .foot {
@@ -79,9 +175,9 @@ nav a:hover {
 /* When the page ends on the contact band, the footer joins it. */
 #content:has(> main > .contact:last-child) + .foot {
 	margin-top: 0;
-	border-top: 1px solid #2c3a55;
+	border-top: 0;
 	background: var(--ink);
-	color: #b7c0d1;
+	color: #c9c9c1;
 }
 .foot__inner {
 	display: flex;
@@ -89,5 +185,15 @@ nav a:hover {
 	flex-wrap: wrap;
 	gap: 8px 24px;
 	padding-block: 20px 28px;
+}
+@media print {
+	.top__toggle,
+	nav,
+	.foot {
+		display: none;
+	}
+	.top {
+		position: static;
+	}
 }
 </style>

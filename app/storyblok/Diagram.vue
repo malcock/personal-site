@@ -95,7 +95,7 @@ const pairs = computed(() =>
 }
 .node__label {
 	font-family: var(--display);
-	font-weight: 600;
+	font-weight: 700;
 	font-size: 1.15rem;
 	line-height: 1.05;
 }

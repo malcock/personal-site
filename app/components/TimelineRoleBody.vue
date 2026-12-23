@@ -12,7 +12,7 @@ const cases = computed(() => (c.value.cases ?? []).filter((x) => x && typeof x =
 	</div>
 	<p v-if="c.tools" class="rb__tools">{{ c.tools }}</p>
 	<p v-if="cases.length" class="rb__cases">
-		<a v-for="x in cases" :key="x.uuid" :href="`/#${caseAnchor(x)}`">{{ x.content?.title || x.name }} case</a>
+		<NuxtLink v-for="x in cases" :key="x.uuid" :to="storyPath(x)">{{ x.content?.title || x.name }} case</NuxtLink>
 	</p>
 </template>
 

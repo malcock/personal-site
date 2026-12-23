@@ -8,17 +8,10 @@ const FIELDS = ['understand', 'shape', 'build', 'run'];
 const phases = computed(() => (props.blok.phases ?? []).slice(0, FIELDS.length));
 const rows = computed(() => props.blok.rows ?? []);
 
-/** Case links jump to the case on the home page rather than leaving it. */
-function rowHref(link) {
-	if (typeof link === 'string') return link;
-	const slug = link?.linktype === 'story' ? (link.story?.full_slug ?? link.cached_url ?? '') : '';
-	if (slug.startsWith('work/')) return `/#case-${slug.replace(/\/$/, '').split('/').pop()}`;
-	return linkHref(link);
-}
 </script>
 
 <template>
-	<section v-editable="blok._editable ? blok : undefined" class="life sec wrap" :id="blok.anchor || undefined">
+	<section v-editable="blok" class="life sec wrap" :id="blok.anchor || undefined">
 		<SectionHead :label="blok.label" :heading="blok.heading" />
 		<table>
 			<caption class="visually-hidden">
@@ -28,14 +21,14 @@ function rowHref(link) {
 				<tr>
 					<td></td>
 					<th v-for="p in phases" :key="p._uid" v-editable="p" scope="col">
-						{{ p.name }}<span v-if="p.description">{{ p.description }}</span>
+						{{ p.title }}<span v-if="p.description">{{ p.description }}</span>
 					</th>
 				</tr>
 			</thead>
 			<tbody>
 				<tr v-for="r in rows" :key="r._uid" v-editable="r">
 					<th scope="row">
-						<a v-if="rowHref(r.link)" :href="rowHref(r.link)">{{ r.project }}</a>
+						<a v-if="linkHref(r.link)" :href="linkHref(r.link)">{{ r.project }}</a>
 						<template v-else>{{ r.project }}</template>
 						<span v-if="r.years">{{ r.years }}</span>
 					</th>

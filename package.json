@@ -17,7 +17,7 @@
 		"vue-router": "^4.5.1"
 	},
 	"devDependencies": {
-		"@fontsource/libre-franklin": "^5.3.1",
+		"@fontsource/inter": "^5.3.2",
 		"@resvg/resvg-js": "^2.6.2",
 		"@storyblok/nuxt": "^9.0.0",
 		"satori": "^0.67.1",

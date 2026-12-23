@@ -1,26 +1,27 @@
 /*
  * Swiss typographic system.
- * One sans in two weights, one ink on white, hairline rules on a fixed grid.
- * Hierarchy comes from size, weight and position, never from colour or decoration.
+ * One sans in two weights, ink on warm paper, hairline rules on a fixed grid, one vermilion accent.
+ * The accent is for the mark, section slashes, the hero underline and the main action. Text on it is always ink.
  */
 :root {
-  --paper: #ffffff;
-  --paper-2: #f3f5f8;
-  --ink: #16233a;
-  --ink-2: #54607a;
-  --rule: #d5dae3;
-  /* Legacy accent names. The system has no accent colour, so they resolve to ink. */
+  --paper: #f8f8f3;
+  --paper-2: #ecece5;
+  --ink: #181816;
+  --ink-2: #56564f;
+  --rule: #cfcfc7;
+  --fire: #fc4918;
+  /* Legacy accent names from an earlier design. They resolve to ink. */
   --red: var(--ink);
   --red-ink: var(--ink);
 
-  --sans: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: var(--sans);
   --body: var(--sans);
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   --gutter: clamp(20px, 5vw, 72px);
   --col-gap: clamp(24px, 4vw, 56px);
-  --max: 1320px;
+  --max: 1460px;
   --measure: 43rem;
 
   /* Text sizes: meta 14, dense 15, body 17, large 18, then the fluid display steps. */
@@ -46,7 +47,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 12px;
+  scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
   overflow-anchor: none;
 }
@@ -79,17 +80,18 @@ h4,
 h5 {
   margin: 0;
   font-family: var(--sans);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 1.2;
   text-wrap: balance;
 }
 /* Tight tracking only where the type is large enough to need it. */
-h2 {
-  letter-spacing: -0.012em;
+h2,
+h3 {
+  letter-spacing: -0.03em;
 }
 h1 {
-  letter-spacing: -0.028em;
+  letter-spacing: -0.045em;
   line-height: 1.12;
 }
 p {
@@ -99,7 +101,7 @@ p {
 b,
 strong,
 th {
-  font-weight: 600;
+  font-weight: 700;
 }
 a {
   color: inherit;
@@ -131,7 +133,7 @@ a:hover {
 }
 .display {
   font-family: var(--sans);
-  font-weight: 600;
+  font-weight: 700;
 }
 .mono {
   font-family: var(--mono);
@@ -151,19 +153,19 @@ a:hover {
 
 .btn {
   display: inline-block;
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 600;
+  background: var(--fire);
+  color: var(--ink);
+  font-weight: 700;
   text-decoration: none;
   padding: 12px 20px;
-  border-radius: 4px;
+  border-radius: 2px;
   border: 0;
   font-family: inherit;
   font-size: inherit;
   cursor: pointer;
 }
 .btn:hover {
-  background: #26375a;
+  background: #ff6a40;
 }
 
 /* ---------- prose (rich text) ---------- */
@@ -303,4 +305,66 @@ button.chip:hover {
 .finding__wedge,
 .post__bar {
   display: none !important;
+}
+
+/* Two leaning strokes, taken from the MA mark, open each section heading. */
+.slashes {
+  position: relative;
+  padding-left: 0.95em;
+}
+.slashes::before {
+  content: "";
+  position: absolute;
+  left: 0.1em;
+  top: 0.24em;
+  width: 0.56em;
+  height: 0.72em;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, var(--fire) 38%, transparent 38% 62%, var(--fire) 62%);
+}
+
+/* A section that opens on a full-width rule. Links to it land just above the rule, not at its top padding. */
+.ruled {
+  scroll-margin-top: calc(24px - var(--section));
+}
+.ruled::before {
+  content: "";
+  display: block;
+  border-top: 1.5px solid var(--ink);
+  margin-bottom: 36px;
+}
+
+/* Section heading on the left, content on the right. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  gap: 8px var(--col-gap);
+}
+@media (max-width: 820px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A bold text link with its own rule, for "see the rest" actions. */
+.more {
+  font-weight: 700;
+  font-size: var(--text-dense);
+  text-underline-offset: 0.35em;
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+  }
+  .sec {
+    padding-top: 28px;
+  }
+  .role,
+  .job,
+  .facts,
+  tr {
+    break-inside: avoid;
+  }
 }

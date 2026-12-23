@@ -8,7 +8,7 @@ const proof = computed(() => (props.blok.proof && typeof props.blok.proof === 'o
 		<p class="move__step" aria-hidden="true">{{ String(step).padStart(2, '0') }}</p>
 		<h3 class="move__title">{{ blok.title }}</h3>
 		<p class="move__text">{{ blok.text }}</p>
-		<a v-if="proof" :href="`/#${caseAnchor(proof)}`" class="move__proof">
+		<a v-if="proof" :href="storyPath(proof)" class="move__proof">
 			See it in {{ proof.content?.title || proof.name }}
 		</a>
 	</li>

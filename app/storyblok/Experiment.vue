@@ -46,7 +46,7 @@ const statusLabel = { live: 'Live', wip: 'In progress', archived: 'Archived' };
 }
 .exp__q {
 	font-family: var(--display);
-	font-weight: 600;
+	font-weight: 700;
 	font-size: var(--step-2);
 	line-height: 1.1;
 	max-width: 30ch;

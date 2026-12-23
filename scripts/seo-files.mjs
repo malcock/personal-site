@@ -71,7 +71,8 @@ writeFileSync(
 - Current role: ${person.jobTitle}, ${person.worksFor.name}
 - Based in: ${person.homeLocation.name}
 - Works across: ${person.knowsAbout.join(", ")}
-- Work history and contact details: ${home.url}
+- Work history: ${(pages.find((p) => p.path === "/cv") ?? home).url}
+- Contact details: ${home.url}#contact
 ${person.sameAs.map((href) => `- Profile: ${href}`).join("\n")}
 
 ## Case studies
@@ -89,11 +90,11 @@ ${list("/lab/")}
 );
 
 // Share images, 1200 x 630
-const fonts = dirname(createRequire(import.meta.url).resolve("@fontsource/libre-franklin/package.json"));
+const fonts = dirname(createRequire(import.meta.url).resolve("@fontsource/inter/package.json"));
 const font = (weight) => ({
-  name: "Libre Franklin",
+  name: "Inter",
   weight,
-  data: readFileSync(join(fonts, `files/libre-franklin-latin-${weight}-normal.woff`)),
+  data: readFileSync(join(fonts, `files/inter-latin-${weight}-normal.woff`)),
 });
 const box = (style, children) => ({ type: "div", props: { style: { display: "flex", ...style }, children } });
 
@@ -110,27 +111,27 @@ for (const page of pages) {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "56px 64px",
-        background: "#ffffff",
-        color: "#16233a",
-        fontFamily: "Libre Franklin",
+        background: "#f8f8f3",
+        color: "#181816",
+        fontFamily: "Inter",
         fontSize: 28,
       },
       [
         box({ justifyContent: "space-between" }, [
-          box({ fontWeight: 600 }, "Martin Alcock"),
-          box({ color: "#54607a" }, page === home ? "" : label),
+          box({ fontWeight: 700 }, "Martin Alcock"),
+          box({ color: "#56564f" }, page === home ? "" : label),
         ]),
         box({ flexDirection: "column", gap: 28 }, [
-          box({ fontSize: size, fontWeight: 600, lineHeight: 1.04, letterSpacing: "-0.04em" }, heading),
-          box({ color: "#54607a", lineHeight: 1.45 }, page.description),
+          box({ fontSize: size, fontWeight: 700, lineHeight: 1.04, letterSpacing: "-0.04em" }, heading),
+          box({ color: "#56564f", lineHeight: 1.45 }, page.description),
         ]),
-        box({ borderTop: "4px solid #16233a", paddingTop: 22, justifyContent: "space-between" }, [
+        box({ borderTop: "4px solid #fc4918", paddingTop: 22, justifyContent: "space-between" }, [
           box({}, "Product, service design and front end"),
-          box({ color: "#54607a" }, "Sheffield, Yorkshire"),
+          box({ color: "#56564f" }, "Sheffield, Yorkshire"),
         ]),
       ],
     ),
-    { width: 1200, height: 630, fonts: [font(400), font(600)] },
+    { width: 1200, height: 630, fonts: [font(400), font(700)] },
   );
   const out = join(dir, "og", `${page === home ? "home" : page.path.slice(1)}.png`);
   mkdirSync(dirname(out), { recursive: true });

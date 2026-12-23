@@ -1,5 +1,5 @@
 /** Relations every page fetch resolves, so references arrive as stories rather than UUIDs. */
-export const RESOLVE_RELATIONS = ["case_list.cases", "timeline.roles", "role.cases", "move.proof"].join(",");
+export const RESOLVE_RELATIONS = ["case_list.cases", "timeline.roles", "role.cases", "move.proof", "work_card.case", "work_row.case"].join(",");
 
 type StoryLike = { full_slug?: string; slug?: string; is_startpage?: boolean } | string | null | undefined;
 
@@ -69,4 +69,24 @@ export function formatDate(value?: string) {
   return Number.isNaN(d.getTime())
     ? value
     : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+/** Ids listed in an anchor field, e.g. "about approach". */
+export function anchorIds(anchor?: string): string[] {
+  return (anchor ?? "").split(/\s+/).filter(Boolean);
+}
+
+type Asset = { filename?: string; alt?: string } | null | undefined;
+
+/** img attributes for a Storyblok asset: its real dimensions, plus resized WebP sources for anything but SVG. */
+export function assetImg(asset: Asset, widths: number[] = [480, 800, 1200]) {
+  const src = asset?.filename;
+  if (!src) return undefined;
+  const m = src.match(/\/(\d+)x(\d+)\//);
+  const size = m ? { width: Number(m[1]), height: Number(m[2]) } : {};
+  if (/\.svg$/i.test(src)) return { src, ...size };
+  const usable = widths.filter((w) => !size.width || w <= size.width);
+  if (!usable.length) return { src, ...size };
+  const at = (w: number) => `${src}/m/${w}x0/filters:quality(80)`;
+  return { src: at(usable.at(-1)!), srcset: usable.map((w) => `${at(w)} ${w}w`).join(", "), ...size };
 }

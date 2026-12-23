@@ -39,7 +39,7 @@ defineProps({ blok: Object });
 .finding__quote {
 	margin: 0;
 	font-family: var(--display);
-	font-weight: 600;
+	font-weight: 700;
 	font-size: var(--step-2);
 	line-height: 1.12;
 	text-wrap: balance;

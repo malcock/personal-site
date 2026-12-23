@@ -71,11 +71,11 @@ export default defineNuxtConfig({
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,700&display=swap",
         },
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       ],
-      meta: [{ name: "theme-color", content: "#FFFFFF" }],
+      meta: [{ name: "theme-color", content: "#F8F8F3" }],
     },
   },
 

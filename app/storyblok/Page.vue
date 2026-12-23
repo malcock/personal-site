@@ -1,16 +1,8 @@
 <script setup>
-import { lifecycle } from '~/data/lifecycle';
-import { lifecycleSlot } from '~/data/overrides';
-
 const props = defineProps({ blok: Object, story: Object });
 const isHome = computed(() => props.story?.full_slug === 'home');
 const opensWithHero = computed(() => props.blok?.body?.[0]?.component === 'hero_statement');
 const body = computed(() => props.blok?.body ?? []);
-/** The lifecycle table comes from local data until the home story has its own block. */
-const localLifecycle = computed(() =>
-	isHome.value && !body.value.some((b) => b.component === 'lifecycle') ? lifecycle : null,
-);
-const slot = computed(() => (localLifecycle.value ? lifecycleSlot(body.value) : -1));
 </script>
 
 <template>
@@ -19,10 +11,7 @@ const slot = computed(() => (localLifecycle.value ? lifecycleSlot(body.value) : 
 			<h1>{{ story?.name }}</h1>
 			<p v-if="blok.seo_description" class="page-title__lede">{{ blok.seo_description }}</p>
 		</header>
-		<template v-for="(b, i) in body" :key="b._uid">
-			<StoryblokComponent :blok="b" />
-			<Lifecycle v-if="i === slot" :blok="localLifecycle" />
-		</template>
+		<StoryblokComponent v-for="b in body" :key="b._uid" :blok="b" />
 	</main>
 </template>
 

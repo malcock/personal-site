@@ -2,9 +2,11 @@
 
 Personal site. Nuxt 4 + Storyblok, generated to flat HTML and served from Cloudflare Pages.
 
-- **Home** (`/`) is one long page: hero, work in two groups ("Modernising established businesses" and "From 0 to 1", each a `case_list` of question-led case studies plus shorter one-line entries), how I work, the record (CV as work history), contact. Case numbers run on across groups.
-- **Writing** (`/writing`) and **Lab** (`/lab`) are the only other sections. Case studies also get permalinks at `/work/[slug]`.
-- Design direction: pared-back Constructivism. One paper, one ink, one red; type as image; geometry instead of photography. See `docs/workshop.html` for the IA, content plan and the directions considered.
+- **Home** (`/`) is a short page: hero, selected work (three picture cards, then a row per case), about, writing and lab side by side, a short work history, contact.
+- **CV** (`/cv`) holds the full work history and the lifecycle table of what Martin did on each project.
+- **Writing** (`/writing`) and **Lab** (`/lab`) list articles and experiments. Case studies live at `/work/[slug]`.
+- Design direction: Swiss editorial. Warm paper, ink and one vermilion accent, Inter in two weights, fine rules. Text on vermilion is always ink. Tokens are in `app/assets/css/main.css`.
+- Section anchor fields can list several ids separated by spaces. The extra ones keep old links working, such as `/#approach`, `/#cv` and `/#lifecycle`.
 
 ## Content model
 
@@ -18,9 +20,9 @@ Every page is assembled in Storyblok from bloks. Each blok maps to a Vue compone
 | `article` | `writing/` | Rich text with embedded bloks |
 | `experiment` | `lab/` | Links to a repo or a build hosted under `public/x/` |
 
-Sections: `hero_statement`, `case_list`, `case_index`, `approach`, `timeline`, `latest_feed`, `contact`, plus the free-form `section` / `grid` / `column` / `shape` layout bloks for anything else. Case blocks: `context_strip`, `finding`, `options_compare`, `diagram`, `metric`, `constraint_list`, `reflection`, `rich_text`, `code_block`.
+Sections: `hero_statement`, `work_index`, `about`, `feed_pair`, `experience`, `lifecycle`, `case_list`, `case_index`, `approach`, `timeline`, `latest_feed`, `contact`, plus the free-form `section` / `grid` / `column` / `shape` layout bloks for anything else. Case blocks: `context_strip`, `finding`, `options_compare`, `diagram`, `metric`, `constraint_list`, `reflection`, `rich_text`, `code_block`.
 
-References (`case_list.cases`, `timeline.roles`, `role.cases`, `move.proof`) are resolved at fetch time; see `RESOLVE_RELATIONS` in `app/utils/sb.ts`. The `disciplines` datasource supplies tag labels.
+References (`case_list.cases`, `timeline.roles`, `role.cases`, `move.proof`, `work_card.case`, `work_row.case`) are resolved at fetch time; see `RESOLVE_RELATIONS` in `app/utils/sb.ts`. The `disciplines` datasource supplies tag labels.
 
 ## Build modes
 

@@ -34,7 +34,7 @@ figcaption {
 	padding-bottom: 4px;
 }
 .metric__label {
-	font-weight: 600;
+	font-weight: 700;
 	font-size: var(--step-1);
 	line-height: 1.25;
 }
