@@ -107,9 +107,10 @@ const sofaArt = box({ position: "absolute", left: 506, top: 65, width: 662, heig
 
 for (const page of pages) {
   const isHome = page === home;
-  const heading = page.heading || page.title;
+  // The homepage headline needs the intro beside it, so a shared link says what Martin does instead.
+  const heading = isHome ? "Product leader,\nservice designer\nand engineer" : page.heading || page.title;
   const label = page.title.startsWith(heading) ? (page.path.startsWith("/work/") ? "Case study" : "") : page.title;
-  const size = isHome ? 68 : heading.length > 70 ? 60 : heading.length > 40 ? 76 : 92;
+  const size = isHome ? 60 : heading.length > 70 ? 60 : heading.length > 40 ? 76 : 92;
   const svg = await satori(
     box(
       {
@@ -127,15 +128,15 @@ for (const page of pages) {
       [
         ...(isHome ? [sofaArt] : []),
         box({ justifyContent: "space-between" }, [
-          box({ fontWeight: 700 }, "Martin Alcock"),
+          box({ fontWeight: 700, ...(isHome && { fontSize: 40, letterSpacing: "-0.03em" }) }, "Martin Alcock"),
           box({ color: "#56564f" }, isHome ? "" : label),
         ]),
-        box({ flexDirection: "column", gap: 28, ...(isHome && { width: 440 }) }, [
-          box({ fontSize: size, fontWeight: 700, lineHeight: 1.04, letterSpacing: "-0.04em" }, heading),
+        box({ flexDirection: "column", gap: 28, ...(isHome && { width: 480 }) }, [
+          box({ fontSize: size, fontWeight: 700, lineHeight: 1.04, letterSpacing: "-0.04em", whiteSpace: "pre-wrap" }, heading),
           ...(isHome ? [] : [box({ color: "#56564f", lineHeight: 1.45 }, page.description)]),
         ]),
         box({ borderTop: "4px solid #fc4918", paddingTop: 22, justifyContent: "space-between" }, [
-          box({}, "Product, service design and engineering"),
+          box({}, isHome ? new URL(home.url).host : "Product, service design and engineering"),
           box({ color: "#56564f" }, "Sheffield, Yorkshire"),
         ]),
       ],
