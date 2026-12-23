@@ -84,15 +84,15 @@ function onEscape() {
 	justify-content: space-between;
 	align-items: center;
 	gap: 28px;
-	min-height: 72px;
+	min-height: clamp(79px, 6.7vw, 108px);
 	border-bottom: 1.5px solid var(--ink);
 }
 .top__name {
 	display: inline-flex;
 	align-items: center;
-	gap: 12px;
+	gap: 0.49em;
 	font-weight: 700;
-	font-size: 1.25rem;
+	font-size: clamp(1.25rem, 1.94vw, 2rem);
 	letter-spacing: -0.045em;
 	text-decoration: none;
 	white-space: nowrap;
@@ -102,8 +102,8 @@ nav {
 	align-items: center;
 	gap: clamp(16px, 2.6vw, 38px);
 	font-weight: 700;
-	font-size: var(--text-dense);
-	letter-spacing: -0.02em;
+	font-size: 1rem;
+	letter-spacing: -0.033em;
 }
 nav a {
 	text-decoration: none;
@@ -118,7 +118,7 @@ nav a:hover {
 nav .top__cta {
 	background: var(--ink);
 	color: var(--paper);
-	padding: 11px 18px;
+	padding: 0.7em 1.35em;
 	border-radius: 2px;
 }
 nav .top__cta:hover {
@@ -139,6 +139,7 @@ nav .top__cta:hover {
 	.top__bar {
 		flex-wrap: wrap;
 		gap: 0;
+		min-height: 72px;
 	}
 	/* The name holds the bar's height, so it stays put when the menu opens below it. */
 	.top__name {

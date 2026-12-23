@@ -33,7 +33,7 @@ const pages = readdirSync(dir, { recursive: true })
       path: new URL(url).pathname,
       title: pick(/<title>([^<]*)<\/title>/).replace(/ · Martin Alcock$/, ""),
       description: pick(/<meta name="description" content="([^"]*)"/),
-      heading: decode((html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1] ?? "").replace(/<[^>]+>/g, "")).trim(),
+      heading: decode((html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1] ?? "").replace(/<br[^>]*>/g, " ").replace(/<[^>]+>/g, "")).trim(),
       graph: JSON.parse(schema)["@graph"],
     };
   })

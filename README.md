@@ -6,6 +6,7 @@ Personal site. Nuxt 4 + Storyblok, generated to flat HTML and served from Cloudf
 - **CV** (`/cv`) holds the full work history and the lifecycle table of what Martin did on each project.
 - **Writing** (`/writing`) and **Lab** (`/lab`) list articles and experiments. Case studies live at `/work/[slug]`. Cases and articles end with their `related` links, then the CV. The contact block is edited on the home story and repeated at the foot of every other page.
 - Design direction: Swiss editorial. Warm paper, ink and one vermilion accent, Inter in two weights, fine rules. Text on vermilion is always ink. Tokens are in `app/assets/css/main.css`.
+- Cases and articles open with a shared hero (`app/components/PageHero.vue`), filled from the Hero fields on the story: heading, image, image style (`cutout`, `photo` or `sheets`) and heading size, plus an intro on cases. A new line in the heading breaks the line, and `*asterisks*` add the brush stroke. Left empty, the hero uses the case question or the article title.
 - Section anchor fields can list several ids separated by spaces. The extra ones keep old links working, such as `/#approach`, `/#cv` and `/#lifecycle`.
 
 ## Content model

@@ -1,7 +1,7 @@
 <script setup>
 const props = defineProps({
 	story: { type: Object, required: true },
-	/** Standalone permalink page: reasoning shown open, title as h1. */
+	/** Standalone permalink page: reasoning shown open, below the hero from CaseStudy.vue. */
 	standalone: Boolean,
 });
 const c = computed(() => props.story.content ?? {});
@@ -17,10 +17,6 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 <template>
 	<!-- Permalink page -->
 	<article v-if="standalone" v-editable="c" class="cs">
-		<header class="cs__head">
-			<p v-if="c.question"><b>{{ name }}</b></p>
-			<h1>{{ c.question || name }}</h1>
-		</header>
 		<!--
 			The spec strip (client, role, status) is rendered twice and one copy is hidden:
 			a full-width strip above the short version below 1100px, the left rail from 1100px.
@@ -256,15 +252,6 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 .cs {
 	container-type: inline-size;
 }
-.cs__head {
-	display: grid;
-	gap: 8px;
-	margin-bottom: 36px;
-}
-.cs__head h1 {
-	font-size: var(--step-4);
-	max-width: 20em;
-}
 .cs__strip--top {
 	margin-bottom: 56px;
 }
@@ -332,7 +319,7 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 	}
 	.cs__outcome .outcome__fig {
 		/* Sized to the column so a wide figure like "6 weeks" never spills out. */
-		font-size: clamp(2.4rem, 22cqi, 4.75rem);
+		font-size: clamp(2.4rem, 20cqi, 4.75rem);
 	}
 	.cs__outcome {
 		grid-column: 3;

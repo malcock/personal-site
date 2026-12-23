@@ -8,7 +8,7 @@ const artHref = computed(() => linkHref(props.blok.image_link));
 	<section v-editable="blok" class="hero wrap" :class="{ 'hero--art': img }" id="top">
 		<div class="hero__text">
 			<p v-if="blok.eyebrow" class="label">{{ blok.eyebrow }}</p>
-			<h1 class="hero__statement" v-html="emphasise(blok.statement)"></h1>
+			<h1 class="hero__statement brush" v-html="emphasise(blok.statement)"></h1>
 			<p v-if="blok.sub" class="hero__sub">{{ blok.sub }}</p>
 			<p v-if="blok.availability" class="hero__avail">{{ blok.availability }}</p>
 			<p v-if="blok.links?.length" class="hero__acts">
@@ -31,61 +31,53 @@ const artHref = computed(() => linkHref(props.blok.image_link));
 
 <style scoped>
 .hero {
-	padding-block: clamp(32px, 6vh, 72px) clamp(16px, 4vh, 40px);
+	padding-block: calc(var(--w) * 0.056) calc(var(--w) * 0.057);
 }
 .hero--art {
 	display: grid;
-	grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
-	gap: 32px clamp(24px, 3vw, 48px);
+	grid-template-columns: 53% 47%;
 	align-items: center;
 }
 .hero__text {
-	display: grid;
-	gap: 24px;
-	justify-items: start;
+	position: relative;
+	z-index: 1;
 }
 .hero__statement {
-	font-size: clamp(2.7rem, 5.9vw, 5.75rem);
-	line-height: 1;
+	font-size: calc(var(--w) * 0.0615);
+	line-height: 1.01;
 	letter-spacing: -0.065em;
+	margin-left: -0.047em;
 	max-width: 11.5ch;
-	/* Room for the underline below the last line. */
-	padding-bottom: 0.2em;
-}
-/* *Emphasised* words get a brush stroke, set low enough to clear descenders. */
-.hero__statement :deep(.red) {
-	position: relative;
-	display: inline-block;
-	white-space: nowrap;
 }
 .hero__statement :deep(.red)::after {
-	content: "";
-	position: absolute;
-	left: 0;
-	right: -0.1em;
-	top: 1.11em;
-	height: 0.13em;
-	background: var(--fire);
-	clip-path: polygon(0 62%, 30% 22%, 64% 4%, 100% 26%, 97% 40%, 66% 30%, 40% 46%, 78% 62%, 76% 78%, 36% 74%, 2% 84%);
+	height: 0.27em;
+	bottom: -0.285em;
 }
 .hero__sub {
-	font-size: clamp(1.125rem, 1.45vw, 1.35rem);
-	line-height: 1.5;
-	letter-spacing: -0.015em;
-	max-width: 29em;
+	font-size: clamp(1.125rem, 1.51vw, 1.5rem);
+	line-height: 1.45;
+	letter-spacing: -0.032em;
+	max-width: 25em;
+	margin-block: 2.07em 1.5em;
 }
 .hero__avail {
 	color: var(--ink-2);
 	font-size: var(--text-dense);
+	margin-bottom: 1.5em;
 }
 .hero__acts {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 16px 28px;
+	gap: 16px 1.85rem;
 	align-items: center;
 }
+.hero__acts .btn {
+	padding: 0.84em 1.46em;
+}
+/* The artwork runs a little past its column. */
 .hero__art {
-	margin: 0;
+	width: 108%;
+	margin: -3% 0 0 -5%;
 }
 .hero__art a {
 	display: block;
@@ -98,20 +90,49 @@ const artHref = computed(() => linkHref(props.blok.image_link));
 }
 .hero__art figcaption {
 	text-align: center;
-	font-size: var(--text-dense);
-	margin-top: 4px;
-}
-.hero__art a figcaption {
-	text-decoration: underline;
-	text-decoration-color: var(--rule);
-	text-underline-offset: 0.35em;
+	font-size: 0.98rem;
+	letter-spacing: -0.026em;
+	margin-top: -0.5rem;
 }
 .hero__art a:hover figcaption {
+	text-decoration: underline;
 	text-decoration-color: var(--fire);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.29em;
 }
 @media (max-width: 820px) {
-	.hero--art {
-		grid-template-columns: 1fr;
+	.hero {
+		padding-block: 2.6rem;
 	}
+	.hero--art {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.hero__statement {
+		font-size: calc(var(--w) * 0.116);
+	}
+	.hero__sub {
+		font-size: clamp(1.065rem, 3.5vw, 1.4rem);
+		max-width: 30em;
+		margin-block: 1.76em 1.28em;
+	}
+	.hero__acts .btn {
+		font-size: 1rem;
+		padding: 0.83em 1.16em;
+	}
+	.hero__art {
+		width: min(100%, 540px);
+		margin: 1.6rem auto 0;
+	}
+	.hero__art figcaption {
+		font-size: 0.89rem;
+	}
+}
+</style>
+
+<style>
+/* The hero's own spacing leads up to the rule, so the section after it adds none. */
+.hero + .ruled {
+	padding-top: 0;
+	scroll-margin-top: 24px;
 }
 </style>

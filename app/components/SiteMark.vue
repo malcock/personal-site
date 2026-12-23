@@ -11,6 +11,8 @@
 .mark {
 	color: var(--fire);
 	flex: none;
+	width: 2.06em;
+	height: auto;
 	transform: skewX(-12deg);
 }
 </style>
