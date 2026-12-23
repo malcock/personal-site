@@ -98,10 +98,18 @@ const font = (weight) => ({
 });
 const box = (style, children) => ({ type: "div", props: { style: { display: "flex", ...style }, children } });
 
+// The homepage image carries the hero artwork. It is a browser render of the SVG in Storyblok, because resvg
+// can't draw the WebP photo or the embedded lettering. Render it again if the hero artwork changes.
+const sofa = `data:image/png;base64,${readFileSync(new URL("./assets/og-sofa.png", import.meta.url)).toString("base64")}`;
+const sofaArt = box({ position: "absolute", left: 506, top: 65, width: 662, height: 453, overflow: "hidden" }, [
+  { type: "img", props: { src: sofa, width: 662, height: 507 } },
+]);
+
 for (const page of pages) {
+  const isHome = page === home;
   const heading = page.heading || page.title;
   const label = page.title.startsWith(heading) ? (page.path.startsWith("/work/") ? "Case study" : "") : page.title;
-  const size = heading.length > 70 ? 60 : heading.length > 40 ? 76 : 92;
+  const size = isHome ? 68 : heading.length > 70 ? 60 : heading.length > 40 ? 76 : 92;
   const svg = await satori(
     box(
       {
@@ -117,23 +125,24 @@ for (const page of pages) {
         fontSize: 28,
       },
       [
+        ...(isHome ? [sofaArt] : []),
         box({ justifyContent: "space-between" }, [
           box({ fontWeight: 700 }, "Martin Alcock"),
-          box({ color: "#56564f" }, page === home ? "" : label),
+          box({ color: "#56564f" }, isHome ? "" : label),
         ]),
-        box({ flexDirection: "column", gap: 28 }, [
+        box({ flexDirection: "column", gap: 28, ...(isHome && { width: 440 }) }, [
           box({ fontSize: size, fontWeight: 700, lineHeight: 1.04, letterSpacing: "-0.04em" }, heading),
-          box({ color: "#56564f", lineHeight: 1.45 }, page.description),
+          ...(isHome ? [] : [box({ color: "#56564f", lineHeight: 1.45 }, page.description)]),
         ]),
         box({ borderTop: "4px solid #fc4918", paddingTop: 22, justifyContent: "space-between" }, [
-          box({}, "Product, service design and front end"),
+          box({}, "Product, service design and engineering"),
           box({ color: "#56564f" }, "Sheffield, Yorkshire"),
         ]),
       ],
     ),
     { width: 1200, height: 630, fonts: [font(400), font(700)] },
   );
-  const out = join(dir, "og", `${page === home ? "home" : page.path.slice(1)}.png`);
+  const out = join(dir, "og", `${isHome ? "home" : page.path.slice(1)}.png`);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, new Resvg(svg).render().asPng());
 }
