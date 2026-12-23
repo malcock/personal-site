@@ -10,6 +10,9 @@ const year = new Date().getFullYear();
 const open = ref(false);
 const toggle = ref(null);
 const route = useRoute();
+const contact = useContact();
+/** The home story holds the contact block itself. */
+const isHome = computed(() => route.path === '/');
 watch(() => route.fullPath, () => (open.value = false));
 
 function onEscape() {
@@ -37,13 +40,14 @@ function onEscape() {
 				</button>
 				<nav id="main-nav" aria-label="Main" :class="{ open }">
 					<NuxtLink v-for="item in nav" :key="item.href" :to="item.href" @click="open = false">{{ item.label }}</NuxtLink>
-					<NuxtLink to="/#contact" class="top__cta" @click="open = false">Get in touch</NuxtLink>
+					<NuxtLink to="#contact" class="top__cta" @click="open = false">Get in touch</NuxtLink>
 				</nav>
 			</div>
 		</div>
 	</header>
 	<div id="content" tabindex="-1">
 		<slot />
+		<StoryblokComponent v-if="contact && !isHome" :blok="contact" />
 	</div>
 	<footer class="foot">
 		<div class="wrap foot__inner">
@@ -173,7 +177,7 @@ nav .top__cta:hover {
 	font-size: var(--step--1);
 }
 /* When the page ends on the contact band, the footer joins it. */
-#content:has(> main > .contact:last-child) + .foot {
+#content:has(> .contact, > main > .contact:last-child) + .foot {
 	margin-top: 0;
 	border-top: 0;
 	background: var(--ink);

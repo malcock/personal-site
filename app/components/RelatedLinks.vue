@@ -1,5 +1,5 @@
 <script setup>
-/** The end of a case or article: one or two related pages, then the CV and contact details. */
+/** The end of a case or article: one or two related pages, then the CV. The contact band follows from the layout. */
 defineProps({ items: { type: Array, default: () => [] } });
 </script>
 
@@ -13,7 +13,6 @@ defineProps({ items: { type: Array, default: () => [] } });
 		</template>
 		<p class="related__links">
 			<NuxtLink to="/cv">Read my CV</NuxtLink>
-			<NuxtLink to="/#contact">Get in touch</NuxtLink>
 		</p>
 	</section>
 </template>
