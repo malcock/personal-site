@@ -15,6 +15,7 @@ defineProps({ blok: Object, story: Object });
 			</ul>
 		</header>
 		<div v-if="blok.body" class="prose post__body"><StoryblokRichText :doc="blok.body" /></div>
+		<RelatedLinks :items="blok.related" />
 	</main>
 </template>
 

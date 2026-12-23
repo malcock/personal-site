@@ -252,6 +252,10 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 }
 
 /* ---------- permalink page ---------- */
+/* Lets the body measure its indent from the page width, so wide figures can reach back over it. */
+.cs {
+	container-type: inline-size;
+}
 .cs__head {
 	display: grid;
 	gap: 8px;
@@ -348,17 +352,18 @@ const rest = computed(() => (c.value.body ?? []).slice(leadCount.value));
 	display: grid;
 	gap: clamp(36px, 5vw, 48px);
 	/* Body blocks sit in the content column of the 1fr / 3fr grid. */
-	padding-left: calc(25% + var(--col-gap) * 0.75);
+	--cs-indent: calc(25cqw + var(--col-gap) * 0.75);
+	padding-left: var(--cs-indent);
 }
 @media (min-width: 1100px) {
 	/* Matches the content column of the 1fr / 2fr / 1fr short-version grid. */
 	.cs__body {
-		padding-left: calc(25% + var(--col-gap) * 0.5);
+		--cs-indent: calc(25cqw + var(--col-gap) * 0.5);
 	}
 }
 @media (max-width: 820px) {
 	.cs__body {
-		padding-left: 0;
+		--cs-indent: 0px;
 	}
 }
 </style>

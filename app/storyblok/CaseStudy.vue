@@ -6,6 +6,7 @@ defineProps({ blok: Object, story: Object });
 	<main class="wrap case-page">
 		<p class="case-page__back"><NuxtLink to="/#work">All work</NuxtLink></p>
 		<CaseCard :story="{ ...story, content: blok }" standalone />
+		<RelatedLinks :items="blok.related" />
 	</main>
 </template>
 

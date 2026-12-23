@@ -4,7 +4,7 @@ Personal site. Nuxt 4 + Storyblok, generated to flat HTML and served from Cloudf
 
 - **Home** (`/`) is a short page: hero, selected work (three picture cards, then a row per case), about, writing and lab side by side, a short work history, contact.
 - **CV** (`/cv`) holds the full work history and the lifecycle table of what Martin did on each project.
-- **Writing** (`/writing`) and **Lab** (`/lab`) list articles and experiments. Case studies live at `/work/[slug]`.
+- **Writing** (`/writing`) and **Lab** (`/lab`) list articles and experiments. Case studies live at `/work/[slug]`. Cases and articles end with their `related` links, then the CV and contact.
 - Design direction: Swiss editorial. Warm paper, ink and one vermilion accent, Inter in two weights, fine rules. Text on vermilion is always ink. Tokens are in `app/assets/css/main.css`.
 - Section anchor fields can list several ids separated by spaces. The extra ones keep old links working, such as `/#approach`, `/#cv` and `/#lifecycle`.
 
