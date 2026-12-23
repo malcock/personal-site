@@ -99,11 +99,11 @@ const font = (weight) => ({
 const box = (style, children) => ({ type: "div", props: { style: { display: "flex", ...style }, children } });
 
 // The homepage image carries the hero artwork. It is a browser render of the SVG in Storyblok, because resvg
-// can't draw the WebP photo. The "Tough crowd." lettering is left off and the crop stops above the dog, because
-// neither makes sense away from the homepage. Render it again if the hero artwork changes.
+// can't draw the WebP photo. The "Tough crowd." lettering is left off and the edge of the image crops the dog,
+// because neither makes sense away from the homepage. Render it again if the hero artwork changes.
 const sofa = `data:image/png;base64,${readFileSync(new URL("./assets/og-sofa.png", import.meta.url)).toString("base64")}`;
-const sofaArt = box({ position: "absolute", left: 540, top: 100, width: 596, height: 418, overflow: "hidden" }, [
-  { type: "img", props: { src: sofa, width: 874, height: 670, style: { position: "absolute", left: -110, top: 35 } } },
+const sofaArt = box({ position: "absolute", left: 660, top: 0, width: 540, height: 518, overflow: "hidden" }, [
+  { type: "img", props: { src: sofa, width: 739, height: 566, style: { position: "absolute", left: 25, top: 11 } } },
 ]);
 
 for (const page of pages) {
@@ -111,7 +111,7 @@ for (const page of pages) {
   // The homepage headline needs the intro beside it, so a shared link says what Martin does instead.
   const heading = isHome ? "Product leader,\nservice designer\nand engineer" : page.heading || page.title;
   const label = page.title.startsWith(heading) ? (page.path.startsWith("/work/") ? "Case study" : "") : page.title;
-  const size = isHome ? 60 : heading.length > 70 ? 60 : heading.length > 40 ? 76 : 92;
+  const size = isHome ? 74 : heading.length > 70 ? 60 : heading.length > 40 ? 76 : 92;
   const svg = await satori(
     box(
       {
@@ -132,11 +132,11 @@ for (const page of pages) {
           box({ fontWeight: 700, ...(isHome && { fontSize: 40, letterSpacing: "-0.03em" }) }, "Martin Alcock"),
           box({ color: "#56564f" }, isHome ? "" : label),
         ]),
-        box({ flexDirection: "column", gap: 28, ...(isHome && { width: 480 }) }, [
+        box({ flexDirection: "column", gap: 28, ...(isHome && { width: 620 }) }, [
           box({ fontSize: size, fontWeight: 700, lineHeight: 1.04, letterSpacing: "-0.04em", whiteSpace: "pre-wrap" }, heading),
           ...(isHome ? [] : [box({ color: "#56564f", lineHeight: 1.45 }, page.description)]),
         ]),
-        box({ borderTop: "4px solid #fc4918", paddingTop: 22, justifyContent: "space-between" }, [
+        box({ borderTop: "4px solid #fc4918", paddingTop: 22, justifyContent: "space-between", ...(isHome && { marginRight: -64, paddingRight: 64 }) }, [
           box({}, isHome ? new URL(home.url).host : "Product, service design and engineering"),
           box({ color: "#56564f" }, "Sheffield, Yorkshire"),
         ]),
