@@ -22,6 +22,8 @@
   --gutter: clamp(20px, 5vw, 72px);
   --col-gap: clamp(24px, 4vw, 56px);
   --max: 1604px;
+  /* Brush stroke, used as a mask. */
+  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 29' preserveAspectRatio='none'%3E%3Cpath d='M2 18Q124 -4 359 5Q461 8 496 18Q501 20 493 20Q428 16 378 15Q455 20 466 25Q419 20 288 17C140 14 88 18 17 24L28 20Q-3 24 2 18Z'/%3E%3C/svg%3E");
   /* The content width inside .wrap. Hero type and spacing scale with it. */
   --w: calc(min(100vw, var(--max)) - 2 * var(--gutter));
   --measure: 43rem;
@@ -170,8 +172,7 @@ a:hover {
   height: 0.23em;
   background: var(--fire);
   pointer-events: none;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 29' preserveAspectRatio='none'%3E%3Cpath d='M2 18Q124 -4 359 5Q461 8 496 18Q501 20 493 20Q428 16 378 15Q455 20 466 25Q419 20 288 17C140 14 88 18 17 24L28 20Q-3 24 2 18Z'/%3E%3C/svg%3E")
-    0 0 / 100% 100% no-repeat;
+  mask: var(--stroke) 0 0 / 100% 100% no-repeat;
 }
 
 .btn {

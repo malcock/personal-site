@@ -23,7 +23,12 @@ const artHref = computed(() => linkHref(props.blok.image_link));
 					sizes="(max-width: 820px) 90vw, 45vw"
 					fetchpriority="high"
 				/>
-				<figcaption v-if="blok.image_caption">{{ blok.image_caption }}</figcaption>
+				<figcaption v-if="blok.image_caption">
+					<span>{{ blok.image_caption }}</span>
+					<svg v-if="artHref" viewBox="0 0 44 24" aria-hidden="true">
+						<path d="M2 15C12 9 25 8 40 12M30 3C34 7 37 10 41 12C36 14 32 17 29 21" />
+					</svg>
+				</figcaption>
 			</component>
 		</figure>
 	</section>
@@ -88,17 +93,47 @@ const artHref = computed(() => linkHref(props.blok.image_link));
 	width: 100%;
 	height: auto;
 }
-.hero__art figcaption {
-	text-align: center;
-	font-size: 0.98rem;
-	letter-spacing: -0.026em;
-	margin-top: -0.5rem;
+/* Handwritten, to match the lettering inside the artwork. Sized from the picture so it stays on one line. */
+.hero__art {
+	container-type: inline-size;
 }
-.hero__art a:hover figcaption {
-	text-decoration: underline;
-	text-decoration-color: var(--fire);
-	text-decoration-thickness: 2px;
-	text-underline-offset: 0.29em;
+.hero__art figcaption {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.4em;
+	font-family: Caveat, cursive;
+	font-weight: 700;
+	font-size: clamp(1rem, 5.6cqi, 2rem);
+	line-height: 1.1;
+	margin-top: -0.2rem;
+	rotate: -2deg;
+}
+.hero__art figcaption span {
+	position: relative;
+}
+.hero__art a figcaption span::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: -0.3em;
+	width: 100%;
+	height: 0.26em;
+	background: var(--fire);
+	mask: var(--stroke) 0 0 / 100% 100% no-repeat;
+}
+.hero__art figcaption svg {
+	flex: none;
+	width: 1.35em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: translate 0.2s;
+}
+.hero__art a:hover figcaption svg {
+	translate: 0.25em 0;
 }
 @media (max-width: 820px) {
 	.hero {
@@ -122,9 +157,6 @@ const artHref = computed(() => linkHref(props.blok.image_link));
 	.hero__art {
 		width: min(100%, 540px);
 		margin: 1.6rem auto 0;
-	}
-	.hero__art figcaption {
-		font-size: 0.89rem;
 	}
 }
 </style>

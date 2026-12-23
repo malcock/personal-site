@@ -71,7 +71,7 @@ export default defineNuxtConfig({
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,700&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,700&family=Caveat:wght@700&display=swap",
         },
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       ],
