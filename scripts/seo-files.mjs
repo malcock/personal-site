@@ -99,10 +99,11 @@ const font = (weight) => ({
 const box = (style, children) => ({ type: "div", props: { style: { display: "flex", ...style }, children } });
 
 // The homepage image carries the hero artwork. It is a browser render of the SVG in Storyblok, because resvg
-// can't draw the WebP photo or the embedded lettering. Render it again if the hero artwork changes.
+// can't draw the WebP photo. The "Tough crowd." lettering is left off and the crop stops above the dog, because
+// neither makes sense away from the homepage. Render it again if the hero artwork changes.
 const sofa = `data:image/png;base64,${readFileSync(new URL("./assets/og-sofa.png", import.meta.url)).toString("base64")}`;
-const sofaArt = box({ position: "absolute", left: 506, top: 65, width: 662, height: 453, overflow: "hidden" }, [
-  { type: "img", props: { src: sofa, width: 662, height: 507 } },
+const sofaArt = box({ position: "absolute", left: 540, top: 100, width: 596, height: 418, overflow: "hidden" }, [
+  { type: "img", props: { src: sofa, width: 874, height: 670, style: { position: "absolute", left: -110, top: 35 } } },
 ]);
 
 for (const page of pages) {
