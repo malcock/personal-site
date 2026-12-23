@@ -1,0 +1,140 @@
+// Runs after `nuxt generate`. Reads the generated pages and writes sitemap.xml, robots.txt, llms.txt
+// and a share image per page, so they always match what was built.
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { Resvg } from "@resvg/resvg-js";
+import satori from "satori";
+
+if (process.env.STORYBLOK_VERSION === "draft") process.exit(0);
+
+const dir = ["dist", ".output/public"].find((d) => existsSync(join(d, "index.html")));
+if (!dir) throw new Error("No index.html found in dist/ or .output/public/");
+
+const entities = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const decode = (s = "") =>
+  s
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&(\w+);/g, (m, n) => entities[n] ?? m);
+const escapeXml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const pages = readdirSync(dir, { recursive: true })
+  .map((f) => f.replaceAll("\\", "/"))
+  .filter((f) => f.endsWith(".html") && !["200.html", "404.html"].includes(f) && !f.startsWith("x/"))
+  .map((file) => {
+    const html = readFileSync(join(dir, file), "utf8");
+    const pick = (re) => decode(html.match(re)?.[1]);
+    const schema = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)?.[1];
+    if (!schema) throw new Error(`${file} has no structured data`);
+    const url = pick(/<link rel="canonical" href="([^"]*)"/);
+    return {
+      url,
+      path: new URL(url).pathname,
+      title: pick(/<title>([^<]*)<\/title>/).replace(/ · Martin Alcock$/, ""),
+      description: pick(/<meta name="description" content="([^"]*)"/),
+      heading: decode((html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1] ?? "").replace(/<[^>]+>/g, "")).trim(),
+      graph: JSON.parse(schema)["@graph"],
+    };
+  })
+  .sort((a, b) => a.path.localeCompare(b.path));
+
+const home = pages.find((p) => p.path === "/");
+if (new Set(pages.map((p) => p.url)).size !== pages.length) throw new Error("Two pages share a canonical URL");
+const origin = new URL(home.url).origin;
+const find = (page, key) => page.graph.find((n) => n[key])?.[key];
+
+// Sitemap and robots
+const urls = pages.map((p) => {
+  const modified = find(p, "dateModified");
+  return `  <url><loc>${escapeXml(p.url)}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ""}</url>`;
+});
+writeFileSync(
+  join(dir, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+);
+writeFileSync(join(dir, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+
+// llms.txt: a plain summary for AI assistants
+const person = home.graph.find((n) => n["@type"] === "Person");
+const list = (prefix) =>
+  pages
+    .filter((p) => p.path.startsWith(prefix))
+    .map((p) => `- [${p.title}](${p.url}): ${p.description}`)
+    .join("\n");
+writeFileSync(
+  join(dir, "llms.txt"),
+  `# ${person.name}
+
+> ${person.description}
+
+- Current role: ${person.jobTitle}, ${person.worksFor.name}
+- Based in: ${person.homeLocation.name}
+- Works across: ${person.knowsAbout.join(", ")}
+- Work history and contact details: ${home.url}
+${person.sameAs.map((href) => `- Profile: ${href}`).join("\n")}
+
+## Case studies
+
+${list("/work/")}
+
+## Writing
+
+${list("/writing/")}
+
+## Experiments
+
+${list("/lab/")}
+`,
+);
+
+// Share images, 1200 x 630
+const fonts = dirname(createRequire(import.meta.url).resolve("@fontsource/libre-franklin/package.json"));
+const font = (weight) => ({
+  name: "Libre Franklin",
+  weight,
+  data: readFileSync(join(fonts, `files/libre-franklin-latin-${weight}-normal.woff`)),
+});
+const box = (style, children) => ({ type: "div", props: { style: { display: "flex", ...style }, children } });
+
+for (const page of pages) {
+  const heading = page.heading || page.title;
+  const label = page.title.startsWith(heading) ? (page.path.startsWith("/work/") ? "Case study" : "") : page.title;
+  const size = heading.length > 70 ? 60 : heading.length > 40 ? 76 : 92;
+  const svg = await satori(
+    box(
+      {
+        width: "100%",
+        height: "100%",
+        boxSizing: "border-box",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        padding: "56px 64px",
+        background: "#ffffff",
+        color: "#16233a",
+        fontFamily: "Libre Franklin",
+        fontSize: 28,
+      },
+      [
+        box({ justifyContent: "space-between" }, [
+          box({ fontWeight: 600 }, "Martin Alcock"),
+          box({ color: "#54607a" }, page === home ? "" : label),
+        ]),
+        box({ flexDirection: "column", gap: 28 }, [
+          box({ fontSize: size, fontWeight: 600, lineHeight: 1.04, letterSpacing: "-0.04em" }, heading),
+          box({ color: "#54607a", lineHeight: 1.45 }, page.description),
+        ]),
+        box({ borderTop: "4px solid #16233a", paddingTop: 22, justifyContent: "space-between" }, [
+          box({}, "Product, service design and front end"),
+          box({ color: "#54607a" }, "Sheffield, Yorkshire"),
+        ]),
+      ],
+    ),
+    { width: 1200, height: 630, fonts: [font(400), font(600)] },
+  );
+  const out = join(dir, "og", `${page === home ? "home" : page.path.slice(1)}.png`);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, new Resvg(svg).render().asPng());
+}
+
+console.log(`SEO files: ${pages.length} pages in sitemap.xml, llms.txt and og/.`);

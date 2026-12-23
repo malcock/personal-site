@@ -39,6 +39,12 @@ npm run serve:static   # serve .output/public on :4173
 
 Hosted experiments are plain static files under `public/x/<name>/` and are excluded from prerendering.
 
+## Search and AI assistants
+
+- Titles, descriptions, canonicals and schema.org data are set in `app/pages/[...slug].vue` and `app/utils/schema.ts`. Facts about Martin live in `app/data/person.ts`; profile links come from the home story's contact block.
+- After a published build, `scripts/seo-files.mjs` reads the generated pages and writes `sitemap.xml`, `robots.txt`, `llms.txt` and a share image per page under `og/`.
+- Draft builds are `noindex` and skip those files.
+
 ## Deployment
 
 Cloudflare Pages, Git-connected to this repo.

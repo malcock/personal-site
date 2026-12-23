@@ -85,6 +85,9 @@ export default defineNuxtConfig({
       nitro.prerender ||= {};
       nitro.prerender.routes = [...(nitro.prerender.routes || []), ...(await storyRoutes())];
       nitro.prerender.crawlLinks = true;
+      // Write work/tubr.html, not work/tubr/index.html. Cloudflare redirects the latter to a trailing slash,
+      // which would leave every canonical URL pointing at a redirect.
+      nitro.prerender.autoSubfolderIndex = false;
       // Hosted experiments are static files in public/x, not Storyblok routes.
       nitro.prerender.ignore = [...(nitro.prerender.ignore || []), "/x/"];
       nitro.prerender.failOnError = true;

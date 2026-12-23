@@ -8,7 +8,7 @@
 		"generate": "nuxt generate",
 		"preview": "nuxt preview",
 		"postinstall": "nuxt prepare",
-		"build:pages": "nuxt generate && node scripts/spa-fallback.mjs",
+		"build:pages": "nuxt generate && node scripts/spa-fallback.mjs && node scripts/seo-files.mjs",
 		"serve:static": "npx --yes serve@14.2.4 .output/public -l 4173"
 	},
 	"dependencies": {
@@ -17,7 +17,10 @@
 		"vue-router": "^4.5.1"
 	},
 	"devDependencies": {
+		"@fontsource/libre-franklin": "^5.3.1",
+		"@resvg/resvg-js": "^2.6.2",
 		"@storyblok/nuxt": "^9.0.0",
+		"satori": "^0.67.1",
 		"vite-plugin-mkcert": "^1.17.8"
 	}
 }

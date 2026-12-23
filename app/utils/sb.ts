@@ -6,8 +6,8 @@ type StoryLike = { full_slug?: string; slug?: string; is_startpage?: boolean } |
 /** Site path for a story. Unresolved references (bare UUIDs) have no path. */
 export function storyPath(story: StoryLike): string | undefined {
   if (!story || typeof story === "string" || !story.full_slug) return undefined;
-  let slug = story.full_slug.replace(/\/$/, "");
-  if (story.is_startpage) slug = slug.replace(/\/?[^/]*$/, "");
+  // A start page's slug is its folder plus a trailing slash ("writing/"), so drop only what follows the folder.
+  const slug = story.is_startpage ? story.full_slug.replace(/\/?[^/]*$/, "") : story.full_slug.replace(/\/$/, "");
   return slug === "home" || slug === "" ? "/" : `/${slug}`;
 }
 
