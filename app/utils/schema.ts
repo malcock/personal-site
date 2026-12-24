@@ -23,6 +23,11 @@ function profileLinks(content: Story["content"]): string[] {
     .filter((href?: string) => isExternal(href));
 }
 
+/** The contact block on the home story, which also holds the email address. */
+function contactBlock(content: Story["content"]): Record<string, any> | undefined {
+  return (content.body ?? []).find((b: any) => b.component === "contact");
+}
+
 /** schema.org graph for a page. The full Person lives on the home page; other pages point to it by @id. */
 export function pageSchema(opts: {
   story: Story;
@@ -61,6 +66,7 @@ export function pageSchema(opts: {
           ...author,
           jobTitle: PERSON.jobTitle,
           description: PERSON.description,
+          ...(contactBlock(c)?.email ? { email: `mailto:${contactBlock(c).email}` } : {}),
           worksFor: { "@type": "Organization", name: PERSON.worksFor },
           alumniOf: { "@type": "CollegeOrUniversity", name: PERSON.alumniOf },
           knowsAbout: PERSON.knowsAbout,
@@ -74,6 +80,8 @@ export function pageSchema(opts: {
               addressCountry: "GB",
             },
           },
+          areaServed: PERSON.areaServed,
+          award: PERSON.awards,
           sameAs: profileLinks(c),
         },
       ],
@@ -87,10 +95,16 @@ export function pageSchema(opts: {
     page: "CollectionPage",
   };
   const name = c.title || story.name;
-  const section = path.startsWith("/writing/") ? "Writing" : path.startsWith("/lab/") ? "Lab" : undefined;
+  // Match what the page shows: the <title> text for name, the visible H1 for headline (as CaseStudy.vue renders it).
+  const pageName = c.seo_title || name;
+  const heading: string = c.component === "case_study" ? c.hero_heading || c.question || name : name;
+  // Hero headings carry line breaks and *emphasis* markers for display; strip them for plain text.
+  const headline = heading.replace(/\*/g, "").replace(/\s+/g, " ").trim();
+  const sections: Record<string, string> = { "/writing/": "Writing", "/lab/": "Lab", "/work/": "Work" };
+  const prefix = Object.keys(sections).find((p) => path.startsWith(p));
   const crumbs = [
     { name: PERSON.name, item: `${siteUrl}/` },
-    ...(section ? [{ name: section, item: `${siteUrl}/${section.toLowerCase()}` }] : []),
+    ...(prefix ? [{ name: sections[prefix], item: `${siteUrl}${prefix.slice(0, -1)}` }] : []),
     { name, item: url },
   ];
 
@@ -102,8 +116,8 @@ export function pageSchema(opts: {
         "@type": types[c.component] ?? "WebPage",
         "@id": url,
         url,
-        name,
-        ...(c.component === "page" ? {} : { headline: c.question && c.component === "case_study" ? c.question : name }),
+        name: pageName,
+        ...(c.component === "page" ? {} : { headline }),
         description,
         image,
         author,
