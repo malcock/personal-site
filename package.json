@@ -21,6 +21,6 @@
 		"@resvg/resvg-js": "^2.6.2",
 		"@storyblok/nuxt": "^9.0.0",
 		"satori": "^0.67.1",
-		"vite-plugin-mkcert": "^1.17.8"
+		"vite-plugin-mkcert": "^2.1.0"
 	}
 }
