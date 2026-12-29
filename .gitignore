@@ -28,3 +28,6 @@ logs
 .vercel
 .env*
 !.env.example
+
+# Private blog interview briefs: never commit
+docs/blog-interview-briefs-2026.md
